@@ -10,7 +10,7 @@ R1 verifies that FOUR-AGENT-001 can be regenerated from a fresh workspace withou
 - Claude Reviewer isolated in a separate session: PASS
 - Deterministic validator: PASS
 - Responsive reviewer audit: PASS
-- Public unauthenticated clone: PENDING while this repository is private
+- Public unauthenticated clone: PASS
 - Second physical machine: PENDING
 - Independent third-party reproduction: PENDING
 
