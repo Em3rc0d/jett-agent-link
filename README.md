@@ -120,17 +120,23 @@ See `docs/R1-CLEANROOM.md`, `CHATGPT_CLEANROOM_BOOTSTRAP.md`, and `experiments/r
 
 ## R2 — Multi-Agent Runtime
 
-R2 is now in **DESIGN PASS / implementation not started**.
+R2 architecture is **DESIGN PASS**, and **I0 — Core deterministic engine is CLOSED / PASS**.
 
-The target is to move orchestration out of ChatGPT prompt interpretation and into Jett Agent Link itself:
+The target remains:
 
 ```text
 jett run four-agent-001
 ```
 
-The runtime will own the state machine, provider sessions, turn authority, artifact policies, gates, evidence and recovery.
+I0 now provides the provider-independent foundation: canonical scenario compilation, deterministic replay, append-only hash-chained journal, single-writer run locking, artifact ownership/hash tracking, bounded review cycles, state snapshots, and a deterministic fake adapter.
 
-Important boundary: a local CLI cannot independently wake an existing normal ChatGPT UI conversation. R2 therefore supports an `external-host` adapter for the current ChatGPT Architect workflow and distinguishes hosted runs from fully autonomous runs.
+The final I0 suite is **27/27 PASS**. It was not accepted on author tests alone: the same independent Claude Reviewer blocked the implementation multiple times, including Windows run-lock races that only appeared under adversarial multi-process stress. Final Reviewer stress completed 26 rounds / 1149 acquisitions with zero overlapping owners, release failures, `INVALID_LOCK` cascades, normal-contention guard errors, or canonical lock leftovers.
+
+Evidence:
+- `I0_FINAL_ACCEPTANCE.md`
+- `I0_IMPLEMENTATION_REPORT.md`
+- `I0_REVIEW_REPORT.md`
+- `I0_ARCHITECT_DECISION.md`
 
 Architecture:
 - `docs/R2-ARCHITECTURE.md`
@@ -139,7 +145,9 @@ Architecture:
 - `docs/R2-RECOVERY.md`
 - `docs/R2-DESIGN-GATE.md`
 
-Next implementation gate: **I0 — Core deterministic engine**, using fake adapters before any real Claude/Codex integration.
+Important boundary: a local CLI still cannot independently wake an existing normal ChatGPT UI conversation. R2 therefore keeps the `external-host` adapter concept for hosted mode.
+
+Next implementation gate: **I1 — Failure semantics**. Real Claude/Codex provider adapters remain **I2** and are intentionally not part of I0.
 
 ## Non-claim
 
