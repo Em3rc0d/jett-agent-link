@@ -8,25 +8,26 @@
   gap: var(--s-2);
   min-height: 48px;
   padding: 0.7rem 1.4rem;
-  border: 1px solid var(--c-gold);
+  border: 1.5px solid var(--c-line-strong);
   border-radius: var(--r-sm);
-  background: transparent;
+  background: rgba(10, 11, 13, 0.55);
   color: var(--c-text);
   font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
 }
 
 .btn:hover {
-  border-color: var(--c-gold-bright);
+  border-color: var(--c-gold);
   color: var(--c-gold-bright);
 }
 
 .btn--primary {
   background: var(--c-gold);
+  border-color: var(--c-gold);
   color: var(--c-on-gold);
 }
 
@@ -36,22 +37,14 @@
   color: var(--c-on-gold);
 }
 
-.btn--quiet {
-  border-color: var(--c-line-strong);
-  color: var(--c-text-muted);
-}
-
-.btn--text {
+.btn--sm {
   min-height: 44px;
-  padding: 0.5rem 0;
-  border: 0;
-  border-bottom: 1px solid var(--c-gold-deep);
-  border-radius: 0;
-  color: var(--c-gold-bright);
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
 }
 
-.btn--text:hover {
-  border-bottom-color: var(--c-gold-bright);
+.btn--quiet {
+  color: var(--c-text-muted);
 }
 
 .btn-row {
@@ -60,24 +53,34 @@
   gap: var(--s-3);
 }
 
-/* Eyebrow label with thin rule */
+.lead {
+  color: var(--c-text-muted);
+  font-size: 1.0625rem;
+}
+
+/* Eyebrow label (the only uppercase/tracked text) */
 .eyebrow {
   display: flex;
   align-items: center;
   gap: var(--s-3);
-  margin: 0 0 var(--s-4);
+  margin: 0 0 var(--s-3);
   color: var(--c-gold);
   font-size: var(--fs-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .eyebrow::before {
   content: "";
-  width: 2rem;
-  height: 1px;
+  width: 1.5rem;
+  height: 2px;
   background: var(--c-gold);
+}
+
+.accent {
+  color: var(--c-gold-bright);
+  font-style: normal;
 }
 
 /* Brand mark */
@@ -99,8 +102,8 @@
 
 .brand__name {
   font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-weight: 800;
+  letter-spacing: 0.18em;
   white-space: nowrap;
 }
 
@@ -108,7 +111,31 @@
   color: var(--c-gold);
 }
 
-/* Figures */
+/* Icons (from the inline SVG sprite) */
+.icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--c-gold-deep);
+  border-radius: var(--r-sm);
+  background: rgba(213, 168, 74, 0.1);
+  color: var(--c-gold-bright);
+}
+
+/* Photography */
 .media {
   position: relative;
   margin: 0;
@@ -130,62 +157,98 @@
   object-fit: cover;
 }
 
-.media__cap {
-  margin-top: var(--s-3);
-  color: var(--c-text-muted);
-  font-size: var(--fs-small);
-}
-
-/* Cards (flat, hairline) */
-.card {
+/* Service card: photographic, whole card clickable through the CTA link */
+.svc {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--s-4);
   height: 100%;
   background: var(--c-surface);
   border: var(--hairline);
   border-radius: var(--r-md);
   overflow: hidden;
+  transition: border-color var(--t-fast);
 }
 
-.card__body {
+.svc:hover,
+.svc:focus-within {
+  border-color: var(--c-gold);
+}
+
+.svc__media {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+.svc__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(10, 11, 13, 0.55) 0, rgba(10, 11, 13, 0) 45%);
+  pointer-events: none;
+}
+
+.svc__body {
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: var(--s-3);
-  padding: 0 var(--s-5) var(--s-5);
+  padding: var(--s-4);
 }
 
-.card__benefit {
-  padding-top: var(--s-3);
-  border-top: var(--hairline);
+.svc__title {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.svc__body p {
   color: var(--c-text-muted);
   font-size: var(--fs-small);
 }
 
-.card__benefit strong {
+.svc__benefit {
+  padding-top: var(--s-3);
+  border-top: var(--hairline);
+}
+
+.svc__benefit strong {
   color: var(--c-gold-bright);
-  font-weight: 600;
 }
 
-.card__cta {
+.svc__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
   margin-top: auto;
-  align-self: flex-start;
+  color: var(--c-gold-bright);
+  font-weight: 700;
+  text-decoration: none;
 }
 
-/* Icons */
-.icon {
-  width: 32px;
-  height: 32px;
-  color: var(--c-gold);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+/* stretched link: the whole card is the click target */
+.svc__cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
-/* Tag for honesty notes */
+.svc__cta .icon {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--t-fast);
+}
+
+.svc:hover .svc__cta .icon {
+  transform: translateX(3px);
+}
+
+.svc__cta:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Honesty / small notes */
 .note {
   color: var(--c-text-muted);
   font-size: var(--fs-small);
@@ -206,9 +269,9 @@
   justify-content: space-between;
   gap: var(--s-4);
   min-height: 56px;
-  padding: var(--s-4) 0;
-  font-family: var(--f-serif);
+  padding: var(--s-3) 0;
   font-size: var(--fs-h3);
+  font-weight: 700;
   line-height: 1.25;
   cursor: pointer;
   list-style: none;
@@ -223,8 +286,8 @@
   flex: none;
   width: 1.5rem;
   color: var(--c-gold);
-  font-family: var(--f-sans);
   font-size: 1.5rem;
+  font-weight: 500;
   text-align: center;
 }
 
@@ -237,7 +300,7 @@
 }
 
 .faq-item__answer {
-  padding: 0 0 var(--s-5);
+  padding: 0 0 var(--s-4);
   color: var(--c-text-muted);
 }
 
@@ -245,7 +308,7 @@
 .nav__list {
   display: flex;
   align-items: center;
-  gap: var(--s-5);
+  gap: var(--s-4);
 }
 
 .nav__link {
@@ -254,8 +317,9 @@
   min-height: 44px;
   color: var(--c-text-muted);
   font-size: 0.9375rem;
+  font-weight: 500;
   text-decoration: none;
-  border-bottom: 1px solid transparent;
+  border-bottom: 2px solid transparent;
   transition: color var(--t-fast), border-color var(--t-fast);
 }
 
@@ -274,6 +338,7 @@
   border: 1px solid var(--c-line-strong);
   border-radius: var(--r-sm);
   background: transparent;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -319,8 +384,7 @@
 
 .field__label {
   font-size: var(--fs-small);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 700;
 }
 
 .field__opt {
@@ -334,14 +398,13 @@
 }
 
 .field__error {
-  min-height: 0;
   color: var(--c-error);
   font-size: var(--fs-small);
 }
 
 .field__error:not(:empty)::before {
   content: "Error: ";
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .control {
@@ -363,7 +426,7 @@
 }
 
 textarea.control {
-  min-height: 7.5rem;
+  min-height: 7rem;
   resize: vertical;
 }
 
@@ -381,7 +444,7 @@ select.control {
 .status {
   min-height: 1.6em;
   font-size: var(--fs-small);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .status[data-state="ok"] { color: var(--c-ok); }

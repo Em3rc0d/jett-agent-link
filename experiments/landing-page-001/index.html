@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AUREUM DETAIL — Detailing automotriz premium en Lima (demo)</title>
   <meta name="description" content="Detailing profesional para cuidar la apariencia, el acabado y las superficies de tu vehículo. Corrección de pintura, protección cerámica y detallado interior. Demo conceptual.">
-  <meta name="theme-color" content="#0c0c0e">
+  <meta name="theme-color" content="#0a0b0d">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_PE">
   <meta property="og:site_name" content="AUREUM DETAIL">
@@ -21,13 +21,26 @@
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
+  <!-- Icon sprite (inline SVG, local) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/><path d="m6 6 2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><path d="M8 3h5l2 9h4v4H9L8 9z"/><path d="M9 16v5M18 16v5"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 15 5 9h14l2 6"/><path d="M2 15h20v4H2z"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  </svg>
+
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="#hero" aria-label="AUREUM DETAIL, ir al inicio">
-        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
           <path d="M16 3 29 16 16 29 3 16Z"/>
           <path d="M16 9 23 16 16 23 9 16Z"/>
-          <path d="M3 16h26" stroke-width="1"/>
+          <path d="M3 16h26" stroke-width="1.2"/>
         </svg>
         <span class="brand__name">AUREUM <span>DETAIL</span></span>
       </a>
@@ -45,6 +58,7 @@
             <li><a class="nav__link" href="#benefits">Beneficios</a></li>
             <li><a class="nav__link" href="#faq">FAQ</a></li>
             <li><a class="nav__link" href="#request">Solicitud</a></li>
+            <li class="nav__cta"><a class="btn btn--primary btn--sm" href="#request">Solicitar evaluación</a></li>
           </ul>
         </div>
       </nav>
@@ -53,284 +67,277 @@
 
   <main id="main">
 
-    <!-- S02 Hero -->
+    <!-- Hero: copy left, dominant photography right, one continuous section -->
     <section class="section hero" id="hero" aria-labelledby="hero-title">
-      <div class="container">
+      <div class="container hero__inner">
         <div class="hero__copy">
-          <div>
-            <p class="eyebrow">Detailing automotriz · Lima</p>
-            <h1 id="hero-title">Detailing profesional para cuidar la <em>apariencia</em>, el acabado y las superficies de tu vehículo.</h1>
-          </div>
-          <div class="hero__copy-side">
-            <p class="hero__lead">Evaluamos su condición y tu objetivo antes de definir un servicio de corrección, protección o cuidado interior.</p>
-            <div class="btn-row">
-              <a class="btn btn--primary" href="#request" data-service="evaluar">Solicitar evaluación</a>
-              <a class="btn" href="#services">Ver servicios</a>
-            </div>
+          <p class="eyebrow">Detailing automotriz · Lima</p>
+          <h1 id="hero-title">Detailing profesional para el <em class="accent">acabado</em> de tu vehículo</h1>
+          <p class="hero__lead">Cuidamos la apariencia, el acabado y las superficies de tu vehículo. Evaluamos su condición y tu objetivo antes de definir el servicio.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#request" data-service="evaluar">Solicitar evaluación</a>
+            <a class="btn" href="#services">Ver servicios</a>
           </div>
         </div>
-
-        <figure class="media hero__media">
-          <picture>
-            <img src="assets/images/hero/hero-detailing.webp" width="1960" height="1000" alt="Técnico realizando detailing sobre un vehículo negro en un taller de iluminación cinematográfica" loading="eager" fetchpriority="high" decoding="async">
-          </picture>
-        </figure>
-        <p class="media__cap note">Imagen ilustrativa generada con IA para esta demo; no representa trabajos ni clientes reales.</p>
       </div>
+
+      <figure class="media hero__media">
+        <picture>
+          <img src="assets/images/hero/hero-detailing.webp" width="1960" height="1000" alt="Técnico realizando detailing sobre un vehículo negro en un taller de iluminación cinematográfica" loading="eager" fetchpriority="high" decoding="async">
+        </picture>
+        <figcaption class="hero__cap">Imagen ilustrativa generada con IA; no representa trabajos ni clientes reales.</figcaption>
+      </figure>
     </section>
 
-    <!-- S03 Trust: process-based -->
-    <section class="section" id="confianza" aria-labelledby="trust-title">
+    <!-- Trust / benefits bar: process-based, not certifications -->
+    <section class="section bar" id="benefits" aria-labelledby="bar-title">
       <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Cómo trabajamos</p>
-          <h2 id="trust-title">Un proceso claro antes de tocar la superficie.</h2>
-        </div>
-        <ul class="trust">
-          <li class="trust__item">
-            <h3>Evaluación visual</h3>
-            <p>Evaluación visual antes de recomendar un servicio.</p>
+        <h2 class="visually-hidden" id="bar-title">Beneficios de nuestro proceso</h2>
+        <ul class="bar__list">
+          <li class="bar__item">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg></span>
+            <div>
+              <h3>Evaluación previa</h3>
+              <p>Evaluación visual antes de recomendar un servicio.</p>
+            </div>
           </li>
-          <li class="trust__item">
-            <h3>Servicio por etapas</h3>
-            <p>Trabajo organizado por etapas y superficies.</p>
+          <li class="bar__item">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg></span>
+            <div>
+              <h3>Criterio por superficie</h3>
+              <p>Tratamiento definido según cada superficie.</p>
+            </div>
           </li>
-          <li class="trust__item">
-            <h3>Entrega con revisión</h3>
-            <p>Entrega con revisión del acabado y orientación de mantenimiento.</p>
+          <li class="bar__item">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg></span>
+            <div>
+              <h3>Alcance claro</h3>
+              <p>Alcance explicado antes de la ejecución.</p>
+            </div>
+          </li>
+          <li class="bar__item">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-drop"/></svg></span>
+            <div>
+              <h3>Orientación de mantenimiento</h3>
+              <p>Guía para el cuidado posterior al servicio.</p>
+            </div>
           </li>
         </ul>
-        <p class="note trust-note">Son compromisos del enfoque de servicio propuesto en esta demo; no son certificaciones ni garantías de un resultado específico.</p>
+        <p class="note bar__note">Compromisos del enfoque de servicio propuesto en esta demo; no son certificaciones ni garantías de un resultado específico.</p>
       </div>
     </section>
 
-    <!-- S04 Problem + S05 Solution -->
-    <section class="section section--alt" id="problema" aria-labelledby="problem-title">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">El problema</p>
-          <h2 id="problem-title">El uso diario desgasta el acabado de tu vehículo.</h2>
-          <ul class="list-rules" style="margin-top: var(--s-6)">
-            <li>
-              <span class="list-rules__n" aria-hidden="true">01</span>
-              <div>
-                <h3>Brillo que disminuye</h3>
-                <p>El brillo puede disminuir por contaminación, marcas de agua y microarañazos.</p>
-              </div>
-            </li>
-            <li>
-              <span class="list-rules__n" aria-hidden="true">02</span>
-              <div>
-                <h3>Interiores con desgaste</h3>
-                <p>La suciedad acumulada y el uso cotidiano afectan materiales interiores.</p>
-              </div>
-            </li>
-            <li>
-              <span class="list-rules__n" aria-hidden="true">03</span>
-              <div>
-                <h3>Mantenimiento sin criterio</h3>
-                <p>Elegir productos o técnicas sin considerar la superficie puede deteriorar el acabado.</p>
-              </div>
-            </li>
-          </ul>
+    <!-- Services: four photographic cards -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Servicios</p>
+          <h2 id="services-title">Cuatro servicios según la condición de tu vehículo</h2>
+          <p>El alcance se define después de la evaluación. Elige uno para iniciar tu solicitud.</p>
         </div>
 
-        <div id="solucion">
-          <p class="eyebrow">La solución</p>
-          <h2>Detailing profesional, en cuatro etapas.</h2>
-          <p style="margin-top: var(--s-4); color: var(--c-text-muted)">Cada vehículo y cada superficie requieren un criterio distinto. Por eso el servicio se organiza así:</p>
-          <ol class="solution-steps" style="margin-top: var(--s-5)">
+        <div class="services-grid">
+          <article class="svc">
+            <figure class="media svc__media svc__media--polish">
+              <img src="assets/images/services/service-polish.webp" width="1200" height="800" alt="Pulidora orbital trabajando sobre pintura automotriz negra" loading="lazy" decoding="async">
+            </figure>
+            <div class="svc__body">
+              <div class="svc__title">
+                <span class="icon-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg></span>
+                <h3>Corrección de pintura</h3>
+              </div>
+              <p>Reduce defectos visibles y mejora la claridad del acabado, según el estado y espesor disponible.</p>
+              <p class="svc__benefit"><strong>Beneficio:</strong> acabado más uniforme, según la pintura.</p>
+              <a class="svc__cta" href="#request" data-service="correccion">Solicitar<span class="visually-hidden"> corrección de pintura</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+
+          <article class="svc">
+            <figure class="media svc__media svc__media--ceramic">
+              <img src="assets/images/services/service-ceramic.webp" width="1200" height="800" alt="Gotas de agua sobre una superficie automotriz oscura protegida" loading="lazy" decoding="async">
+            </figure>
+            <div class="svc__body">
+              <div class="svc__title">
+                <span class="icon-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span>
+                <h3>Protección cerámica</h3>
+              </div>
+              <p>Capa de protección que facilita el mantenimiento; no vuelve la pintura inmune a rayones ni impactos.</p>
+              <p class="svc__benefit"><strong>Beneficio:</strong> superficie más fácil de mantener.</p>
+              <a class="svc__cta" href="#request" data-service="ceramica">Solicitar<span class="visually-hidden"> protección cerámica</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+
+          <article class="svc">
+            <figure class="media svc__media svc__media--interior">
+              <img src="assets/images/services/service-interior.webp" width="1200" height="800" alt="Detalle de asiento automotriz oscuro con costuras visibles" loading="lazy" decoding="async">
+            </figure>
+            <div class="svc__body">
+              <div class="svc__title">
+                <span class="icon-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-seat"/></svg></span>
+                <h3>Detallado interior</h3>
+              </div>
+              <p>Limpieza y cuidado definidos según los materiales y su condición.</p>
+              <p class="svc__benefit"><strong>Beneficio:</strong> habitáculo tratado con criterio por material.</p>
+              <a class="svc__cta" href="#request" data-service="interior">Solicitar<span class="visually-hidden"> detallado interior</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+
+          <article class="svc">
+            <figure class="media svc__media svc__media--exterior">
+              <img src="assets/images/hero/hero-detailing.webp" width="1960" height="1000" alt="Técnico realizando detailing sobre un vehículo negro en un taller de iluminación cinematográfica" loading="lazy" decoding="async">
+            </figure>
+            <div class="svc__body">
+              <div class="svc__title">
+                <span class="icon-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-car"/></svg></span>
+                <h3>Detallado exterior y mantenimiento</h3>
+              </div>
+              <p>Cuidado periódico para retirar contaminación y conservar el acabado con técnicas apropiadas.</p>
+              <p class="svc__benefit"><strong>Beneficio:</strong> acabado conservado con métodos compatibles.</p>
+              <a class="svc__cta" href="#request" data-service="exterior">Solicitar<span class="visually-hidden"> detallado exterior y mantenimiento</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem + solution, compressed into one band -->
+    <section class="section section--alt" id="problema" aria-labelledby="ps-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Por qué importa</p>
+          <h2 id="ps-title">Del desgaste cotidiano al cuidado profesional</h2>
+        </div>
+        <div class="ps">
+          <div class="ps__col">
+            <h3>El problema</h3>
+            <ul class="ps__problems">
+              <li>
+                <span class="icon-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg></span>
+                <div>
+                  <h4>Brillo que disminuye</h4>
+                  <p>Contaminación, marcas de agua y microarañazos pueden reducirlo.</p>
+                </div>
+              </li>
+              <li>
+                <span class="icon-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-seat"/></svg></span>
+                <div>
+                  <h4>Interiores con desgaste</h4>
+                  <p>La suciedad acumulada y el uso cotidiano afectan los materiales.</p>
+                </div>
+              </li>
+              <li>
+                <span class="icon-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg></span>
+                <div>
+                  <h4>Mantenimiento sin criterio</h4>
+                  <p>Productos o técnicas ajenos a la superficie pueden deteriorar el acabado.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="ps__col" id="solucion">
+            <h3>La solución: cuatro etapas</h3>
+            <ol class="ps__stages">
+              <li>
+                <h4>Inspección</h4>
+                <p>Revisamos pintura, vidrios y materiales interiores.</p>
+              </li>
+              <li>
+                <h4>Corrección</h4>
+                <p>Reducimos defectos visibles dentro de límites seguros.</p>
+              </li>
+              <li>
+                <h4>Protección</h4>
+                <p>Aplicamos el tratamiento adecuado a cada superficie.</p>
+              </li>
+              <li>
+                <h4>Mantenimiento</h4>
+                <p>Orientamos con técnicas y productos compatibles.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process: photo + four numbered steps -->
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Proceso</p>
+          <h2 id="process-title">De tu solicitud a la revisión del acabado</h2>
+        </div>
+        <div class="process">
+          <figure class="media process__photo">
+            <img src="assets/images/hero/hero-detailing.webp" width="1960" height="1000" alt="Técnico realizando detailing sobre un vehículo negro en un taller de iluminación cinematográfica" loading="lazy" decoding="async">
+          </figure>
+          <ol class="steps">
             <li>
-              <h3>Inspección</h3>
-              <p>Revisamos la condición de pintura, vidrios y materiales interiores.</p>
+              <span class="steps__n" aria-hidden="true">01</span>
+              <h3>Cuéntanos sobre tu vehículo</h3>
+              <p>Cuéntanos sobre tu vehículo y el resultado que buscas.</p>
             </li>
             <li>
-              <h3>Corrección</h3>
-              <p>Reducimos defectos visibles dentro de los límites seguros de cada superficie.</p>
+              <span class="steps__n" aria-hidden="true">02</span>
+              <h3>Evaluamos condición y objetivo</h3>
+              <p>Evaluamos la condición y las superficies involucradas.</p>
             </li>
             <li>
-              <h3>Protección</h3>
-              <p>Aplicamos el tratamiento adecuado para conservar el acabado.</p>
+              <span class="steps__n" aria-hidden="true">03</span>
+              <h3>Definimos el servicio</h3>
+              <p>Definimos el alcance del servicio recomendado.</p>
             </li>
             <li>
-              <h3>Mantenimiento</h3>
-              <p>Orientamos sobre técnicas y productos compatibles para después del servicio.</p>
+              <span class="steps__n" aria-hidden="true">04</span>
+              <h3>Ejecutamos y revisamos</h3>
+              <p>Ejecutamos el trabajo y revisamos el acabado.</p>
             </li>
           </ol>
         </div>
       </div>
     </section>
 
-    <!-- S06 Services -->
-    <section class="section" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Servicios</p>
-          <h2 id="services-title">Cuatro servicios, definidos según la condición del vehículo.</h2>
-          <p>El alcance final se define después de la evaluación. Elige uno para iniciar tu solicitud o indica que necesitas orientación.</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="card">
-            <figure class="media service__media service__media--polish">
-              <img src="assets/images/services/service-polish.webp" width="1200" height="800" alt="Pulidora orbital trabajando sobre pintura automotriz negra" loading="lazy" decoding="async">
-            </figure>
-            <h3>Corrección de pintura</h3>
-            <div class="card__body">
-              <p>Proceso orientado a reducir defectos visibles y mejorar la claridad del acabado, según el estado y espesor disponible.</p>
-              <p class="card__benefit"><strong>Beneficio:</strong> un acabado más uniforme y nítido, dentro de lo que la pintura permite.</p>
-              <a class="btn btn--text card__cta" href="#request" data-service="correccion">Solicitar este servicio<span class="visually-hidden">: corrección de pintura</span></a>
-            </div>
-          </article>
-
-          <article class="card">
-            <figure class="media service__media service__media--ceramic">
-              <img src="assets/images/services/service-ceramic.webp" width="1200" height="800" alt="Gotas de agua sobre una superficie automotriz oscura protegida" loading="lazy" decoding="async">
-            </figure>
-            <h3>Protección cerámica</h3>
-            <div class="card__body">
-              <p>Tratamiento que aporta una capa de protección y facilita el mantenimiento; no vuelve la pintura inmune a rayones, impactos o falta de cuidado.</p>
-              <p class="card__benefit"><strong>Beneficio:</strong> una superficie más fácil de mantener limpia.</p>
-              <a class="btn btn--text card__cta" href="#request" data-service="ceramica">Solicitar este servicio<span class="visually-hidden">: protección cerámica</span></a>
-            </div>
-          </article>
-
-          <article class="card">
-            <figure class="media service__media service__media--interior">
-              <img src="assets/images/services/service-interior.webp" width="1200" height="800" alt="Detalle de asiento automotriz oscuro con costuras visibles" loading="lazy" decoding="async">
-            </figure>
-            <h3>Detallado interior</h3>
-            <div class="card__body">
-              <p>Limpieza y cuidado definidos según los materiales y su condición.</p>
-              <p class="card__benefit"><strong>Beneficio:</strong> un habitáculo más limpio, tratado con criterio para cada material.</p>
-              <a class="btn btn--text card__cta" href="#request" data-service="interior">Solicitar este servicio<span class="visually-hidden">: detallado interior</span></a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="service__tile">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-                <path d="M4 20 8 11h16l4 9"/>
-                <path d="M3 20h26v5H3z"/>
-                <circle cx="9" cy="25" r="2.5"/>
-                <circle cx="23" cy="25" r="2.5"/>
-              </svg>
-              <p>Servicio periódico, sin imagen asociada en esta demo.</p>
-            </div>
-            <h3>Detallado exterior y mantenimiento</h3>
-            <div class="card__body">
-              <p>Cuidado periódico para retirar contaminación y conservar el acabado con técnicas apropiadas.</p>
-              <p class="card__benefit"><strong>Beneficio:</strong> un acabado conservado con métodos compatibles con la superficie.</p>
-              <a class="btn btn--text card__cta" href="#request" data-service="exterior">Solicitar este servicio<span class="visually-hidden">: detallado exterior y mantenimiento</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- S07 Benefits -->
-    <section class="section section--alt" id="benefits" aria-labelledby="benefits-title">
-      <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Beneficios</p>
-          <h2 id="benefits-title">Lo que cambia cuando el servicio parte de una evaluación.</h2>
-        </div>
-        <ul class="benefits">
-          <li>
-            <h3>Recomendación informada</h3>
-            <p>Recomendación posterior a una evaluación visual.</p>
-          </li>
-          <li>
-            <h3>Criterio por superficie</h3>
-            <p>Tratamiento definido según cada superficie.</p>
-          </li>
-          <li>
-            <h3>Alcance documentado</h3>
-            <p>Alcance del servicio explicado antes de la ejecución.</p>
-          </li>
-          <li>
-            <h3>Mantenimiento guiado</h3>
-            <p>Orientación de mantenimiento después del servicio.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- S08 Process -->
-    <section class="section" id="process" aria-labelledby="process-title">
-      <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Proceso</p>
-          <h2 id="process-title">Cómo funciona, de la solicitud a la revisión del acabado.</h2>
-        </div>
-        <ol class="steps">
-          <li>
-            <h3>Cuéntanos sobre tu vehículo</h3>
-            <p>Cuéntanos sobre tu vehículo y el resultado que buscas.</p>
-          </li>
-          <li>
-            <h3>Evaluamos condición y objetivo</h3>
-            <p>Evaluamos la condición y las superficies involucradas.</p>
-          </li>
-          <li>
-            <h3>Definimos el servicio</h3>
-            <p>Definimos el alcance del servicio recomendado.</p>
-          </li>
-          <li>
-            <h3>Ejecutamos y revisamos</h3>
-            <p>Ejecutamos el trabajo y revisamos el acabado.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- S09 Applications / gallery -->
+    <!-- Applications / gallery: three photographic tiles -->
     <section class="section section--alt" id="aplicaciones" aria-labelledby="gallery-title">
       <div class="container">
         <div class="section__head">
           <p class="eyebrow">Aplicaciones</p>
-          <h2 id="gallery-title">Pintura, acabado hidrofóbico e interior.</h2>
-          <p>Tres superficies que se tratan con criterios distintos. Imágenes ilustrativas generadas con IA.</p>
+          <h2 id="gallery-title">Pintura, acabado hidrofóbico e interior</h2>
+          <p>Tres superficies, tres criterios de tratamiento.</p>
         </div>
         <div class="gallery">
-          <figure class="gallery__item gallery__item--polish">
-            <div class="media">
-              <img src="assets/images/services/service-polish.webp" width="1200" height="800" alt="Pulidora orbital trabajando sobre pintura automotriz negra" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="media__cap">Pintura: corrección de defectos visibles.</figcaption>
+          <figure class="media gallery__item gallery__item--polish">
+            <img src="assets/images/services/service-polish.webp" width="1200" height="800" alt="Pulidora orbital trabajando sobre pintura automotriz negra" loading="lazy" decoding="async">
+            <figcaption class="gallery__cap">Pintura</figcaption>
           </figure>
-          <figure class="gallery__item gallery__item--ceramic">
-            <div class="media">
-              <img src="assets/images/services/service-ceramic.webp" width="1200" height="800" alt="Gotas de agua sobre una superficie automotriz oscura protegida" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="media__cap">Superficie protegida: comportamiento hidrofóbico.</figcaption>
+          <figure class="media gallery__item gallery__item--ceramic">
+            <img src="assets/images/services/service-ceramic.webp" width="1200" height="800" alt="Gotas de agua sobre una superficie automotriz oscura protegida" loading="lazy" decoding="async">
+            <figcaption class="gallery__cap">Acabado hidrofóbico</figcaption>
           </figure>
-          <figure class="gallery__item gallery__item--interior">
-            <div class="media">
-              <img src="assets/images/services/service-interior.webp" width="1200" height="800" alt="Detalle de asiento automotriz oscuro con costuras visibles" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="media__cap">Interior: cuidado de materiales.</figcaption>
+          <figure class="media gallery__item gallery__item--interior">
+            <img src="assets/images/services/service-interior.webp" width="1200" height="800" alt="Detalle de asiento automotriz oscuro con costuras visibles" loading="lazy" decoding="async">
+            <figcaption class="gallery__cap">Interior</figcaption>
           </figure>
         </div>
+        <p class="note gallery__note">Imágenes ilustrativas generadas con IA.</p>
       </div>
     </section>
 
-    <!-- S10 What to expect (replaces testimonials) -->
+    <!-- What to expect (replaces testimonials) -->
     <section class="section" id="expectativas" aria-labelledby="expect-title">
-      <div class="container">
-        <div class="section__head">
+      <div class="container expect">
+        <div>
           <p class="eyebrow">Qué esperar</p>
-          <h2 id="expect-title">Qué puedes esperar del proceso.</h2>
-          <p>No publicamos testimonios porque esta es una demo sin clientes verificados. En su lugar, esto es lo que describe el flujo de trabajo.</p>
+          <h2 id="expect-title">Qué puedes esperar del proceso</h2>
+          <p class="note expect__note">Sin testimonios: esta es una demo sin clientes verificados.</p>
         </div>
-        <ul class="expect">
+        <ul class="expect__list">
           <li>
-            <h3>Antes del servicio</h3>
-            <p>Una evaluación de condición y objetivo, y un alcance explicado antes de ejecutar.</p>
+            <h3>Antes</h3>
+            <p>Evaluación de condición y objetivo, con alcance explicado antes de ejecutar.</p>
           </li>
           <li>
-            <h3>Durante el servicio</h3>
-            <p>Trabajo por etapas y por superficie, con tratamientos definidos para cada material.</p>
+            <h3>Durante</h3>
+            <p>Trabajo por etapas y por superficie, con tratamientos definidos por material.</p>
           </li>
           <li>
             <h3>Al entregar</h3>
@@ -340,12 +347,12 @@
       </div>
     </section>
 
-    <!-- S11 FAQ -->
+    <!-- FAQ -->
     <section class="section section--alt" id="faq" aria-labelledby="faq-title">
-      <div class="container">
+      <div class="container faq">
         <div class="section__head">
           <p class="eyebrow">Preguntas frecuentes</p>
-          <h2 id="faq-title">Antes de solicitar, resuelve tus dudas.</h2>
+          <h2 id="faq-title">Antes de solicitar, resuelve tus dudas</h2>
         </div>
         <div class="faq-list">
           <details class="faq-item">
@@ -382,12 +389,12 @@
       </div>
     </section>
 
-    <!-- S12 Conversion: request builder -->
+    <!-- Conversion: request builder (behaviour unchanged) -->
     <section class="section" id="request" aria-labelledby="request-title">
       <div class="container">
         <div class="section__head">
           <p class="eyebrow">Solicitud</p>
-          <h2 id="request-title">Prepara tu solicitud de evaluación.</h2>
+          <h2 id="request-title">Prepara tu solicitud de evaluación</h2>
           <p>Completa los datos y copia el resumen. Esta demo no tiene un canal comercial conectado: el formulario no envía nada y el texto se genera solo en tu navegador.</p>
         </div>
 
@@ -451,16 +458,15 @@
     </section>
   </main>
 
-  <!-- S13 Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer__grid">
         <div>
           <a class="brand" href="#hero" aria-label="AUREUM DETAIL, volver al inicio">
-            <svg class="brand__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+            <svg class="brand__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
               <path d="M16 3 29 16 16 29 3 16Z"/>
               <path d="M16 9 23 16 16 23 9 16Z"/>
-              <path d="M3 16h26" stroke-width="1"/>
+              <path d="M3 16h26" stroke-width="1.2"/>
             </svg>
             <span class="brand__name">AUREUM <span>DETAIL</span></span>
           </a>

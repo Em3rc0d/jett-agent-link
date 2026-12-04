@@ -1,5 +1,102 @@
 ﻿# REVIEW REPORT — LANDING-PAGE-001
 
+Reviewer: same independent Claude Reviewer session (not the Frontend author)
+Date: 2026-12-04
+
+## CURRENT CYCLE — Visual rework review (against VISUAL_ACCEPTANCE_CONTRACT.md)
+
+| Gate | Verdict |
+|---|---|
+| A. CODE / LAYOUT | **PASS** (no blocking code or layout defect found) |
+| B. FINAL MATERIALIZATION | **BLOCKED** — the image bytes are unchanged placeholders |
+| Overall | **REVIEW_VISUAL_BLOCKED** |
+
+The sections below under "PREVIOUS CYCLE" describe the old design. They are historical and superseded by this cycle.
+
+### Method and honest limits
+- `node validate.mjs` run by me: `SUMMARY 46 PASS / 0 FAIL / 46 TOTAL` — `VALIDATION PASS`. The validator checks strings only. It does not test visuals.
+- Edge headless against a temporary Node static server in the OS temp dir (removed afterwards). Exact-width same-origin iframes at 390, 768, 1024, 1440 and 1920. Geometry and computed styles were read from the DOM.
+- I took Edge screenshots at 1440x900 and 390x844 (top and `#services`). **I could not view them.** My file tools are confined to the workspace, and I was told to write only `REVIEW_REPORT.md`, so I did not copy screenshots into it. Every visual statement below therefore rests on measured geometry and computed style, not on looking at the render. The Architect must inspect the render themselves, as the contract requires in section 14.
+- I have not seen the user's PrimeDetail/ProDetail reference images. I make **no claim of similarity** to them. I only compare against the textual contract.
+- Not measured: contrast, Lighthouse, console log, screen-reader behaviour. No WCAG or performance claim is made.
+
+### A. CODE / LAYOUT VERDICT — PASS
+
+Contract evidence, as measured:
+
+| Contract item | Evidence | Result |
+|---|---|---|
+| H1/H2/H3 not serif | The computed `font-family` for h1, h2 and h3 is `"Segoe UI Variable Display", "Segoe UI", system-ui, …` (sans). A scan of h1–h4 and the brand name found 0 serif font stacks. | pass |
+| Weights | h1 850, h2 800 | pass (contract: 750–900 and 700–850) |
+| Body size | 16px at all widths | pass |
+| H1 size / lines | 390: 38px, 4 lines. 768: 39px, 3 lines. 1024: 46.7px, 4 lines. 1440 and 1920: 56px, 3 lines | pass. Compact, never 5–7 lines. The mobile size of 38px is the bottom of the contract's 38–54px range. |
+| Desktop hero is one split | At 1440 the copy box is x=57 to 634 (about 40% of the 1425px viewport). The media box is x=570 to 1425 (about 60%). The hero section is 609px tall. The `.hero__media` is `position:absolute` inside `#hero`. | pass. At 1440 the copy is about 40%, slightly under the "40–45%" band. The media is 60%, at the top of the "55–60%" band. |
+| Other widths | 1024: copy 34–448 and media 404–1009 (60%). 1920: copy 233–867 and media 762–1905 | pass. The copy and media boxes overlap slightly (7px at 1440, 44px at 1024, 105px at 1920). This is intentional blend (a gradient `::after`). |
+| Hero is not a detached full-width block below copy at ≥1024 | The media starts at y=65, the same y as the hero section. It does not start below the copy. | pass |
+| Hero footprint | 577 (1024), 609 (1440), 641px (1920) | pass. Inside the 520–700px target. |
+| Hero below 1024 | Copy first, then the image directly below. At 390 the image starts at y=576 and the hero ends at y=835, so the image fills its 375x258 box with no gap. At 768 the copy ends about y=434 and the image starts at y=450. | pass (the contract allows this on mobile) |
+| Hero image fills its box | Image box = picture box = figure box at all widths. HERO-MEDIA-001 has not regressed. | pass |
+| Compact trust bar follows hero | `#benefits` starts at y=674 (1440), right where the hero ends. It has 4 items and is 183px tall at 1440 and 373px at 390. | pass |
+| 4 services, each with a photo | `.svc` count is 4. 4 of 4 have a loaded `<img>`. | pass |
+| Fourth card uses hero-detailing.webp | `card4src = assets/images/hero/hero-detailing.webp` | pass |
+| Photo share of card | 45% at 1440, 49% at 1920, 55% at 1024, 43–45% at 390–768 | pass at desktop. About 43% on mobile and tablet, marginally below the "45–60%" guide. Not blocking. |
+| Layout of cards | 1440 and 1920: one row of 4. 1024 and 768: 2x2. 390: stacked. Cards are 471–530px tall. | pass. At 1024 the contract asks for four cards "at large widths", and 1440+ meets that. |
+| Problem/solution compressed | One band (`#problema`) of 626–673px at desktop. At 390 it is 974px. | pass |
+| Process compact | `#process` is 596–642px on desktop and has the photo plus steps 01–04. At 390 it is 920px. | pass |
+| Section density | Section padding is 75px (1440), 80px (1920), 63px (1024) and 44px (390). The contract asks for 64–96px on desktop. | pass. At 1024 it is 62.7px, which is a trivial 1.3px under 64. |
+| Page length | 5538px (1440), 5647px (1920), 9277px (390) | information only |
+| No horizontal overflow | `scrollWidth === clientWidth` at 390, 768, 1024, 1440 and 1920. No element extends past the viewport. | pass |
+| Touch targets | No interactive element under 44px high at any width. | pass |
+| Nav | At 1024+ the toggle is hidden, links sit on one row (single top value), and the gold CTA is present. At 390 and 768 the toggle shows. | pass |
+| Mobile 390 | The hero (770px) shows copy then image with no empty gap. Cards stack. | pass by geometry. Not viewed. |
+
+Behaviour (tested at 390 in Edge):
+- **Menu:** opens (`aria-expanded=true`). Escape closes it and returns focus to the toggle.
+- **Builder:**
+  - An empty copy shows "Selecciona un servicio." and moves focus to `f-service`.
+  - A service CTA (`data-service=ceramica`) preselects the service.
+  - A valid input builds the summary with service, vehicle, year, notes, and "Aún no se ha enviado a ningún canal."
+  - The copy status was set. Reset restores the placeholder text.
+- **FAQ:** the `details` opens on click.
+- **Clipboard:** the success path was not observed. This is as in the earlier cycle, and the failure fallback was exercised there.
+- **Images:** all 8 `<img>` load (`naturalWidth > 0`) at every width.
+- **Claims:** I read the new `index.html`. It has no fabricated contacts, ratings, counts, years, certifications, partners or guarantees. The demo disclosures stay (captions, trust-bar note, footer `Demo conceptual — canal comercial por conectar`). The copy is shorter than the previous build.
+
+Non-blocking findings from this cycle:
+1. At 1024 the copy column (414px) overlaps the photo by 44px, so the H1 can sit over the image gradient. Legibility depends on the final photo and the overlay. **Re-inspect with the final assets**, since this was not viewed.
+2. The hero image is reused three times (hero, card 4, process), and the service images are reused in the gallery. This is allowed by the contract, but the page repeats the same photos.
+3. The `<h4>` elements under `<h3>` in the problem/solution band are valid, but a screen-reader outline is deeper there.
+4. `docs/VALIDATION-REPORT.md` is stale, as the Frontend says. It describes the old design. The Architect should not use it as evidence.
+5. Hero `object-position` crops (62% / 55%) and the service crops were tuned for unknown images. Re-check them on the final assets.
+6. The earlier non-blocking items (favicon, `404.html` root paths, contrast not measured) are unchanged. I did not re-test them.
+
+### B. FINAL MATERIALIZATION VERDICT — BLOCKED
+
+Contract section 10 says any placeholder or unrelated image in the delivered site is an automatic FAIL even if layout passes.
+
+Evidence:
+- All four image files are **byte-identical to the ones from my first review.** Their sizes and last-write times have not changed (36306, 32766, 70880 and 17820 bytes, all 17:28). None of them has been replaced. No image metadata exists to identify content.
+- Rendered natural sizes are 1200x700 for the hero and 700x450 for the services. These differ from the declared 1960x1000 and 1200x800. They are not the Architect's final assets.
+- The Architect's own instruction to me said that these files are "temporary transport placeholders" to be replaced.
+- I could not look at the image content, so I cannot say whether they are landscapes, roads or architecture. I do not claim to know. The gate does not depend on this, because they are declared placeholders and have not been replaced.
+
+Required before the Architect's FINAL PASS:
+1. Replace the four files at the canonical paths with the real AI-generated automotive assets.
+2. Re-run `node validate.mjs`.
+3. Re-check: the hero image box equals the figure box at the six widths, the hero crop keeps the automotive subject, the H1 stays legible over the photo at 1024, and the four card crops work (the hero image is also used in card 4 and the process).
+4. The Architect personally inspects 1440 and 390 renders, per contract section 14.
+
+Once the bytes are replaced, I expect gate A to hold, since the layout uses `object-fit: cover` in fixed-ratio boxes. That is an expectation, not a measurement.
+
+### Final verdict
+- A. CODE/LAYOUT: PASS.
+- B. FINAL MATERIALIZATION: BLOCKED (placeholder bytes unchanged).
+
+REVIEW_VISUAL_BLOCKED
+
+---
+
+# PREVIOUS CYCLE (old editorial design) — SUPERSEDED, kept for history
 Reviewer: independent Claude Reviewer session (not the Frontend author)
 Date: 2026-12-04
 Verdict: **PASS** after re-review (initial verdict BLOCKED on B1; B1 resolved, see section 7)

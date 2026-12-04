@@ -1,36 +1,36 @@
-/* tokens.css — design tokens for AUREUM DETAIL (demo). Local only, no external fonts. */
+/* tokens.css — design tokens for AUREUM DETAIL (demo).
+   Bold modern sans commercial automotive system. Local/system fonts only. */
 :root {
-  /* Surfaces */
-  --c-bg: #0c0c0e;
-  --c-surface: #131316;
-  --c-surface-2: #1a1a1e;
-  --c-line: #2c2c31;
-  --c-line-strong: #46464d;
+  /* Surfaces: near-black to charcoal */
+  --c-bg: #0a0b0d;
+  --c-bg-2: #0f1114;
+  --c-surface: #15181d;
+  --c-surface-2: #1c2026;
+  --c-line: #262a31;
+  --c-line-strong: #3b414b;
 
   /* Text */
-  --c-text: #f3f0e8;
-  --c-text-muted: #b9b4a8;
-  --c-on-gold: #0c0c0e;
+  --c-text: #f5f3ee;
+  --c-text-muted: #b5bac3;
+  --c-on-gold: #0a0b0d;
 
-  /* Warm metallic gold */
-  --c-gold: #c9a45c;
-  --c-gold-bright: #e0bf7c;
-  --c-gold-deep: #8f7236;
+  /* Warm gold */
+  --c-gold: #d5a84a;
+  --c-gold-bright: #f0c35a;
+  --c-gold-deep: #8d7132;
 
-  /* Status (never color-only: always paired with text) */
+  /* Status (always paired with words, never colour-only) */
   --c-error: #ff9d8f;
   --c-ok: #b8d9a0;
 
-  /* Type: system stacks only */
-  --f-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --f-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  /* Type: system geometric/grotesque sans only */
+  --f-sans: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "SF Pro Display", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --fs-body: 1rem;
   --fs-small: 0.9375rem;
   --fs-eyebrow: 0.8125rem;
-  --fs-h3: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
-  --fs-h2: clamp(1.75rem, 1.3rem + 2vw, 3rem);
-  --fs-h1: clamp(2.1rem, 1.35rem + 3.6vw, 4.5rem);
+  --fs-h3: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --fs-h2: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem);
+  --fs-h1: clamp(2.375rem, 1rem + 3vw, 3.5rem);
 
   /* Space */
   --s-1: 0.25rem;
@@ -40,7 +40,7 @@
   --s-5: 1.5rem;
   --s-6: 2rem;
   --s-7: 3rem;
-  --s-8: clamp(3rem, 2rem + 4vw, 6rem);
+  --sec-y: clamp(2.75rem, 2rem + 3vw, 5rem);
 
   /* Layout */
   --w-max: 76rem;
