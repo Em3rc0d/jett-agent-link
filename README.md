@@ -1,6 +1,12 @@
 # Jett Agent Link
 
-Minimal reproducible proof-of-concept for direct multi-turn communication between a ChatGPT session and Claude Code through a user's local computer.
+Minimal reproducible proof-of-concept for direct multi-turn communication between a ChatGPT session, Codex, and Claude Code through a user's local computer.
+
+## Start here
+
+If you want to reproduce the four-agent proof, begin with [`START_HERE.md`](START_HERE.md).
+
+The shortest path is: connect Desktop Commander to ChatGPT, make sure Claude Code and Codex CLI are installed/authenticated, then give ChatGPT the one bootstrap prompt in `START_HERE.md`. ChatGPT performs the agent-to-agent handoffs; you do not manually copy/paste between agents.
 
 ## What it demonstrates
 
@@ -9,9 +15,9 @@ ChatGPT can use Desktop Commander to invoke a locally authenticated Claude Code 
 ## Requirements
 
 - Node.js 20+
-- Claude Code installed
-- Claude Code authenticated
-- Desktop Commander available to ChatGPT
+- Claude Code installed and authenticated
+- Codex CLI installed and authenticated
+- Desktop Commander available to ChatGPT, or an equivalent authorized local-computer bridge
 
 ## Quick check
 
@@ -106,7 +112,8 @@ Verified R1 result:
 - validator: 12/12 PASS
 - responsive reviewer audit: PASS
 - final clean-room verdict: PASS
-- public unauthenticated clone: PENDING while the repository is private
+- public unauthenticated clone: PASS
+- second physical machine: PENDING
 - independent third-party reproduction: PENDING
 
 See `docs/R1-CLEANROOM.md`, `CHATGPT_CLEANROOM_BOOTSTRAP.md`, and `experiments/r1-cleanroom-001/`.
