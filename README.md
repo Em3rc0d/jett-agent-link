@@ -64,6 +64,53 @@ node jal.mjs close --conversation demo-001
 
 See `EVIDENCE-REPRO-002.md` for the full regression result.
 
+## Four-agent proof
+
+FOUR-AGENT-001 extends the bridge beyond a two-agent conversation:
+
+```text
+ChatGPT Architect
+  -> Codex Developer
+  -> Claude Code Frontend
+  -> Claude Reviewer
+```
+
+The first full run produced a real standalone HTML artifact, a Codex validator, a separate Reviewer gate, a BLOCKED -> revision -> PASS loop, and final ChatGPT Architect acceptance.
+
+Evidence: `experiments/four-agent-001/`.
+
+## R1 clean-room reproducibility
+
+R1 regenerates the proof from a fresh workspace and fresh agent sessions.
+
+Check prerequisites:
+
+```powershell
+npm run r1:doctor
+```
+
+Prepare a new run directory:
+
+```powershell
+npm run r1:prepare -- --out C:\path\to\fresh-run
+```
+
+The prepared directory starts with exactly `BRIEF.md` and `R1_RUN.md`.
+
+Verified R1 result:
+
+- fresh workspace: PASS
+- isolated Codex session: PASS
+- isolated Claude Frontend session: PASS
+- separate isolated Claude Reviewer session: PASS
+- validator: 12/12 PASS
+- responsive reviewer audit: PASS
+- final clean-room verdict: PASS
+- public unauthenticated clone: PENDING while the repository is private
+- independent third-party reproduction: PENDING
+
+See `docs/R1-CLEANROOM.md`, `CHATGPT_CLEANROOM_BOOTSTRAP.md`, and `experiments/r1-cleanroom-001/`.
+
 ## Non-claim
 
 This project does not claim to be the first multi-agent communication system. It documents a practical reproducible pattern for connecting existing authenticated assistant sessions through local tooling.

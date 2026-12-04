@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jett Agent Link — four-agent collaboration demo</title>
+<meta name="description" content="Jett Agent Link: cross-agent collaboration without human copy/paste.">
+<style>
+:root{
+  --bg:#07090d;
+  --bg2:#0c1018;
+  --panel:#10151f;
+  --line:#222b3a;
+  --text:#e8edf5;
+  --muted:#a3afc2;
+  --cyan:#5ee1ff;
+  --violet:#a78bfa;
+  --amber:#fbbf24;
+  --radius:14px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:1rem;
+  line-height:1.6;
+  color:var(--text);
+  background:
+    radial-gradient(60rem 30rem at 80% -10%,rgba(94,225,255,.10),transparent 60%),
+    radial-gradient(50rem 28rem at -10% 10%,rgba(167,139,250,.10),transparent 60%),
+    var(--bg);
+  overflow-x:hidden;
+}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:var(--cyan)}
+code,.mono{font-family:var(--mono);overflow-wrap:anywhere;word-break:break-word}
+.wrap{width:100%;max-width:70rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--cyan);color:#041018;padding:.6rem 1rem;border-radius:8px;font-weight:600;z-index:10;text-decoration:none}
+.skip:focus-visible{top:1rem}
+
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+/* header */
+header.site{border-bottom:1px solid var(--line);background:rgba(7,9,13,.85)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.25rem;padding-block:.75rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.01em;min-width:0}
+.brand-mark{width:1.5rem;height:1.5rem;border-radius:7px;background:linear-gradient(135deg,var(--cyan),var(--violet));flex:none}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem}
+nav a{display:inline-block;padding:.4rem .7rem;border-radius:8px;color:var(--muted);text-decoration:none;font-size:1rem}
+nav a:hover{color:var(--text);background:var(--panel);text-decoration:underline}
+
+section{padding-block:clamp(2.5rem,7vw,4.5rem)}
+.eyebrow{font-family:var(--mono);font-size:1rem;color:var(--cyan);margin-bottom:.75rem;overflow-wrap:anywhere}
+h1{font-size:clamp(2.25rem,9vw,4.25rem);line-height:1.05;letter-spacing:-.03em;
+  background:linear-gradient(120deg,#fff 30%,var(--cyan) 70%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;
+  overflow-wrap:anywhere}
+h2{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:.5rem}
+h3{font-size:1.2rem;line-height:1.3}
+.lead{font-size:clamp(1.0625rem,3.2vw,1.3rem);color:var(--muted);max-width:42rem;margin-top:1.1rem}
+.section-intro{color:var(--muted);max-width:40rem;margin-bottom:1.75rem}
+
+.cta{display:inline-block;margin-top:1.75rem;padding:.8rem 1.3rem;border-radius:10px;font-weight:600;text-decoration:none;
+  color:#041018;background:linear-gradient(135deg,var(--cyan),#8fb8ff);border:1px solid transparent;transition:transform .2s ease,box-shadow .2s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(94,225,255,.28)}
+
+/* cards */
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.card{min-width:0;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;transition:border-color .2s ease,transform .2s ease}
+.card:hover{border-color:#34425a;transform:translateY(-2px)}
+.card .tag{display:inline-block;font-family:var(--mono);font-size:1rem;color:var(--violet);margin-bottom:.5rem}
+.card p{color:var(--muted);margin-top:.5rem}
+
+/* flow */
+.flow{display:grid;gap:1rem;grid-template-columns:1fr;counter-reset:step;position:relative}
+.flow li{position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1rem 1rem 3.5rem}
+.flow li::before{counter-increment:step;content:counter(step);position:absolute;left:1rem;top:1rem;width:1.8rem;height:1.8rem;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;color:#041018;background:linear-gradient(135deg,var(--cyan),var(--violet))}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:1.9rem;top:100%;height:1rem;border-left:2px dashed var(--cyan);opacity:.6}
+.flow strong{display:block;font-size:1.1rem}
+.flow span{color:var(--muted)}
+@media (min-width:56rem){
+  .flow{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}
+  .flow li{padding:3.5rem 1rem 1rem}
+  .flow li::before{left:1rem;top:1rem}
+  .flow li:not(:last-child)::after{left:100%;top:1.9rem;width:1.5rem;height:0;border-left:0;border-top:2px dashed var(--cyan)}
+}
+
+/* proof */
+.proof{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1rem,4vw,1.75rem)}
+.proof dl{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.proof dl>div{min-width:0;border-left:3px solid var(--cyan);padding-left:.9rem}
+.proof dt{color:var(--muted)}
+.proof dd{font-family:var(--mono);font-size:1.15rem;font-weight:700;overflow-wrap:anywhere}
+.badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.dot{width:.65rem;height:.65rem;border-radius:50%;background:var(--amber);flex:none;animation:pulse 2.4s ease-in-out infinite}
+.dot.ok{background:var(--cyan);animation:none}
+@keyframes pulse{50%{opacity:.35}}
+.note{margin-top:1rem;color:var(--muted)}
+
+footer.site{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted)}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+footer.site p{min-width:0;overflow-wrap:anywhere}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .cta:hover,.card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Jett Agent Link</span></div>
+    <nav aria-label="Page sections">
+      <ul>
+        <li><a href="#roles">Roles</a></li>
+        <li><a href="#flow">Flow</a></li>
+        <li><a href="#proof">Proof</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">FOUR-AGENT-001 · R1-20261204-B</p>
+      <h1 id="hero-title">Jett Agent Link</h1>
+      <p class="lead">Cross-agent collaboration without human copy/paste: each agent reads the last handoff and leaves the next one.</p>
+      <a class="cta" href="#proof">See the proof status</a>
+    </div>
+  </section>
+
+  <section id="roles" aria-labelledby="roles-title">
+    <div class="wrap">
+      <h2 id="roles-title">Four distinct roles, one deliverable</h2>
+      <p class="section-intro">Each role owns its own work and never claims another's.</p>
+      <ul class="grid">
+        <li class="card">
+          <span class="tag" aria-hidden="true">01</span>
+          <h3>ChatGPT Architect</h3>
+          <p>Owns the brief, orchestration, acceptance criteria and the final decision.</p>
+        </li>
+        <li class="card">
+          <span class="tag" aria-hidden="true">02</span>
+          <h3>Codex Developer</h3>
+          <p>Derives the semantic UI and content contract plus an automated validator. Does not build the page.</p>
+        </li>
+        <li class="card">
+          <span class="tag" aria-hidden="true">03</span>
+          <h3>Claude Code Frontend</h3>
+          <p>Implements the single-file page from the brief and the developer handoff.</p>
+        </li>
+        <li class="card">
+          <span class="tag" aria-hidden="true">04</span>
+          <h3>Claude Reviewer</h3>
+          <p>Independently audits the implementation in a separate session and returns a verdict with findings.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <h2 id="flow-title">Communication flow</h2>
+      <p class="section-intro">Work moves in order, and every step leaves a durable handoff for the next.</p>
+      <ol class="flow">
+        <li><strong>Architect</strong><span>Writes the brief and criteria.</span></li>
+        <li><strong>Developer</strong><span>Hands off the contract and validator.</span></li>
+        <li><strong>Frontend</strong><span>Builds the page and hands it off.</span></li>
+        <li><strong>Reviewer</strong><span>Audits and returns the verdict.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <h2 id="proof-title">Proof status</h2>
+      <div class="proof">
+        <dl>
+          <div><dt>Protocol token</dt><dd>FOUR-AGENT-001</dd></div>
+          <div><dt>Run ID</dt><dd>R1-20261204-B</dd></div>
+          <div><dt>Current status</dt><dd>Implementation ready</dd></div>
+        </dl>
+        <ul class="badges">
+          <li class="badge"><span class="dot ok" aria-hidden="true"></span>Implementation ready</li>
+          <li class="badge"><span class="dot" aria-hidden="true"></span>Validation pending</li>
+          <li class="badge"><span class="dot" aria-hidden="true"></span>Independent review pending</li>
+        </ul>
+        <p class="note">No validator or reviewer verdict is claimed here. Those results belong to their own agents.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Jett Agent Link · four-agent collaboration demo</p>
+    <p class="mono">Run R1-20261204-B</p>
+  </div>
+</footer>
+</body>
+</html>

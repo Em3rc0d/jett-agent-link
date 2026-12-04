@@ -6,7 +6,9 @@
   "description": "Minimal reproducible bridge for multi-turn ChatGPT <-> Claude Code communication via a local machine.",
   "scripts": {
     "doctor": "node jal.mjs doctor",
-    "help": "node jal.mjs"
+    "help": "node jal.mjs",
+    "r1:doctor": "node scripts/r1-doctor.mjs",
+    "r1:prepare": "node scripts/r1-prepare.mjs"
   },
   "engines": {
     "node": ">=20"
