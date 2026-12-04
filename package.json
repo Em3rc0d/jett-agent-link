@@ -10,7 +10,8 @@
     "r1:doctor": "node scripts/r1-doctor.mjs",
     "r1:prepare": "node scripts/r1-prepare.mjs",
     "test": "node --test",
-    "test:r2:i0": "node --test test/r2/i0.test.mjs"
+    "test:r2:i0": "node --test test/r2/i0.test.mjs",
+    "test:r2:i1": "node --test test/r2/i1-failure.test.mjs"
   },
   "engines": {
     "node": ">=20"

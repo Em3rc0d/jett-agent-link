@@ -60,7 +60,7 @@ The milestone closes only when all implementation gates pass:
 
 Proof: `docs/R2-I0-EVIDENCE.md`. Deterministic replay produces identical derived state. Closed 2026-12-04.
 
-### I1 — Failure semantics
+### I1 — Failure semantics — PASS
 
 - idempotency;
 - timeout handling;
@@ -69,7 +69,7 @@ Proof: `docs/R2-I0-EVIDENCE.md`. Deterministic replay produces identical derived
 - ambiguous-turn recovery;
 - unauthorized artifact mutation gate.
 
-Required proof: fault-injection tests.
+Proof: `docs/R2-I1-EVIDENCE.md`. Fault-injection suite 9/9 PASS; I0 regression 6/6 PASS. Closed 2026-12-04.
 
 ### I2 — Provider adapters
 

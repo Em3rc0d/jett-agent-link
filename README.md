@@ -141,7 +141,9 @@ Architecture:
 
 I0 — Core deterministic engine: **PASS**. Evidence: `docs/R2-I0-EVIDENCE.md`.
 
-Next implementation gate: **I1 — Failure semantics**. Real Claude/Codex provider integration remains forbidden until I1 invariants pass.
+I1 — Failure semantics: **PASS**. Evidence: `docs/R2-I1-EVIDENCE.md`.
+
+Next implementation gate: **I2 — Provider adapters**. Real Claude/Codex integration is now authorized only through the adapter contracts and restricted policies defined by R2.
 
 ## Non-claim
 
