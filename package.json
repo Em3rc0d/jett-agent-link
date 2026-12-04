@@ -8,7 +8,9 @@
     "doctor": "node jal.mjs doctor",
     "help": "node jal.mjs",
     "r1:doctor": "node scripts/r1-doctor.mjs",
-    "r1:prepare": "node scripts/r1-prepare.mjs"
+    "r1:prepare": "node scripts/r1-prepare.mjs",
+    "test": "node --test",
+    "test:r2:i0": "node --test test/r2/i0.test.mjs"
   },
   "engines": {
     "node": ">=20"

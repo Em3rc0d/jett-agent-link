@@ -139,7 +139,9 @@ Architecture:
 - `docs/R2-RECOVERY.md`
 - `docs/R2-DESIGN-GATE.md`
 
-Next implementation gate: **I0 — Core deterministic engine**, using fake adapters before any real Claude/Codex integration.
+I0 — Core deterministic engine: **PASS**. Evidence: `docs/R2-I0-EVIDENCE.md`.
+
+Next implementation gate: **I1 — Failure semantics**. Real Claude/Codex provider integration remains forbidden until I1 invariants pass.
 
 ## Non-claim
 

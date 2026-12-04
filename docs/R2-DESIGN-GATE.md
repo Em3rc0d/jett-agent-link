@@ -48,7 +48,7 @@ R2 is not PASS because the CLI exists.
 
 The milestone closes only when all implementation gates pass:
 
-### I0 — Core deterministic engine
+### I0 — Core deterministic engine — PASS
 
 - scenario compiler;
 - state machine;
@@ -58,7 +58,7 @@ The milestone closes only when all implementation gates pass:
 - fake deterministic adapter;
 - zero real provider calls.
 
-Required proof: deterministic replay produces identical derived state.
+Proof: `docs/R2-I0-EVIDENCE.md`. Deterministic replay produces identical derived state. Closed 2026-12-04.
 
 ### I1 — Failure semantics
 
