@@ -60,6 +60,15 @@ export function reduceEvent(state, event) {
       next.active_turn = null;
       next.final_verdict = 'FAILED';
       break;
+    case 'RECOVERY_STARTED':
+      next.run_status = 'RECOVERING';
+      break;
+    case 'RECOVERY_RECONCILED':
+      next.run_status = 'RUNNING';
+      break;
+    case 'RECOVERY_BLOCKED':
+      next.run_status = 'BLOCKED';
+      break;
     case 'RUN_ABORTED':
       next.run_status = 'ABORTED';
       next.current_step = null;
