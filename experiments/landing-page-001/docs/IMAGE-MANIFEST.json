@@ -1,0 +1,42 @@
+{
+  "project": "LANDING-PAGE-001",
+  "brand": "AUREUM DETAIL",
+  "generated_with_ai": true,
+  "source_note": "Original AI-generated concept imagery produced during the architect phase, then cropped into local production-oriented assets. No remote URLs are used.",
+  "assets": [
+    {
+      "id": "hero-detailing",
+      "section": "hero",
+      "filename": "assets/images/hero/hero-detailing.webp",
+      "objective": "Establish premium professional detailing through a technician working on a dark vehicle in a cinematic workshop.",
+      "alt": "Técnico realizando detailing sobre un vehículo negro en un taller de iluminación cinematográfica",
+      "aspect": "approx 1.96:1",
+      "loading": "eager",
+      "fetchpriority": "high"
+    },
+    {
+      "id": "service-polish",
+      "section": "services",
+      "filename": "assets/images/services/service-polish.webp",
+      "objective": "Show paint correction/polishing process.",
+      "alt": "Pulidora orbital trabajando sobre pintura automotriz negra",
+      "loading": "lazy"
+    },
+    {
+      "id": "service-ceramic",
+      "section": "services",
+      "filename": "assets/images/services/service-ceramic.webp",
+      "objective": "Represent hydrophobic surface protection visually.",
+      "alt": "Gotas de agua sobre una superficie automotriz oscura protegida",
+      "loading": "lazy"
+    },
+    {
+      "id": "service-interior",
+      "section": "services",
+      "filename": "assets/images/services/service-interior.webp",
+      "objective": "Represent interior material care.",
+      "alt": "Detalle de asiento automotriz oscuro con costuras visibles",
+      "loading": "lazy"
+    }
+  ]
+}

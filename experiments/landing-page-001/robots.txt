@@ -1,0 +1,3 @@
+# Demo conceptual: no production domain known, so no Sitemap directive.
+User-agent: *
+Allow: /

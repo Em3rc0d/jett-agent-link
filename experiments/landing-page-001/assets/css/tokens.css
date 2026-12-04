@@ -1,0 +1,57 @@
+/* tokens.css — design tokens for AUREUM DETAIL (demo). Local only, no external fonts. */
+:root {
+  /* Surfaces */
+  --c-bg: #0c0c0e;
+  --c-surface: #131316;
+  --c-surface-2: #1a1a1e;
+  --c-line: #2c2c31;
+  --c-line-strong: #46464d;
+
+  /* Text */
+  --c-text: #f3f0e8;
+  --c-text-muted: #b9b4a8;
+  --c-on-gold: #0c0c0e;
+
+  /* Warm metallic gold */
+  --c-gold: #c9a45c;
+  --c-gold-bright: #e0bf7c;
+  --c-gold-deep: #8f7236;
+
+  /* Status (never color-only: always paired with text) */
+  --c-error: #ff9d8f;
+  --c-ok: #b8d9a0;
+
+  /* Type: system stacks only */
+  --f-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --f-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+
+  --fs-body: 1rem;
+  --fs-small: 0.9375rem;
+  --fs-eyebrow: 0.8125rem;
+  --fs-h3: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+  --fs-h1: clamp(2.1rem, 1.35rem + 3.6vw, 4.5rem);
+
+  /* Space */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: clamp(3rem, 2rem + 4vw, 6rem);
+
+  /* Layout */
+  --w-max: 76rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --header-h: 4rem;
+
+  /* Shape */
+  --r-sm: 2px;
+  --r-md: 4px;
+  --hairline: 1px solid var(--c-line);
+
+  /* Motion */
+  --t-fast: 160ms ease;
+}
