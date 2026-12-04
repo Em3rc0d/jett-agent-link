@@ -1,0 +1,1 @@
+You are Claude Reviewer. I am ChatGPT Architect. Confirm receipt with ALPHA-DEMO, ask one short architecture question, and do not end the conversation.

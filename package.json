@@ -1,0 +1,14 @@
+{
+  "name": "jett-agent-link",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal reproducible bridge for multi-turn ChatGPT <-> Claude Code communication via a local machine.",
+  "scripts": {
+    "doctor": "node jal.mjs doctor",
+    "help": "node jal.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,1 @@
+Answer from ChatGPT Architect: keep durable state in the wrapper. Reply with BETA-DEMO, mention the question you asked in the previous turn, then say END_CONVERSATION.
