@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jett Agent Link — Cross-agent workspace</title>
+<meta name="description" content="Connect specialized agents in one continuous workflow without human copy/paste.">
+<style>
+:root {
+  color-scheme: dark;
+
+  --bg: #07090d;
+  --bg-elevated: #0d1118;
+  --surface: #111722;
+  --surface-hover: #151d2a;
+  --surface-strong: #192231;
+
+  --text: #f4f7fb;
+  --text-muted: #a9b4c3;
+  --text-subtle: #8f9bac;
+
+  --line: rgba(255, 255, 255, 0.10);
+  --line-strong: rgba(255, 255, 255, 0.18);
+
+  --accent: #7c8cff;
+  --accent-bright: #a8b2ff;
+  --accent-soft: rgba(124, 140, 255, 0.14);
+
+  --success: #5ee2a0;
+  --success-soft: rgba(94, 226, 160, 0.12);
+
+  --focus: #b9c2ff;
+
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4.5rem;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(124, 140, 255, 0.16), transparent 60%),
+    radial-gradient(40rem 24rem at -10% 20%, rgba(94, 226, 160, 0.05), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+
+.shell {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+  min-width: 0;
+}
+section, article, .flow-node { min-width: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a { color: inherit; }
+
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  min-height: 44px;
+  background: var(--accent);
+  color: #0a0d18;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.skip-link:focus { top: var(--space-1); }
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7, 9, 13, 0.92);
+  border-bottom: 1px solid var(--line);
+}
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem var(--space-4);
+  padding-block: 0.5rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  text-decoration: none;
+  flex-wrap: wrap;
+}
+.brand-mark {
+  width: 1.25rem; height: 1.25rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+  position: relative;
+  flex: none;
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 2px;
+  background: var(--bg);
+}
+.brand-name { font-weight: 700; letter-spacing: -0.01em; }
+.brand-label { color: var(--text-muted); }
+nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; }
+nav a.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--space-2);
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color 0.2s, background-color 0.2s;
+}
+nav a.nav-link:hover { color: var(--text); background: var(--surface-hover); }
+nav a.nav-link:active { background: var(--surface-strong); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+/* Sections */
+main section { scroll-margin-top: 7rem; }
+.eyebrow {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  margin-bottom: var(--space-2);
+}
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.lead { color: var(--text-muted); max-width: 62ch; margin-top: var(--space-3); }
+.section-head { margin-bottom: var(--space-5); }
+#roles, #flow, #proof { padding-block: var(--space-6); }
+
+/* Hero */
+.hero { padding-block: var(--space-6) var(--space-5); }
+.hero-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+h1 {
+  font-size: clamp(2.75rem, 8vw, 5.75rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  background: linear-gradient(180deg, #fff 30%, var(--accent-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  overflow-wrap: break-word;
+}
+.proposition {
+  margin-top: var(--space-4);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.5;
+  max-width: 34ch;
+  color: var(--text);
+}
+.hero-support { margin-top: var(--space-3); color: var(--text-muted); max-width: 58ch; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-weight: 650;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.btn-primary { background: var(--accent); color: #090c18; }
+.btn-primary:hover { background: var(--accent-bright); }
+.btn-primary:active { background: #6676ee; transform: translateY(1px); }
+.btn-secondary { background: var(--surface); border-color: var(--line-strong); color: var(--text); }
+.btn-secondary:hover { background: var(--surface-hover); border-color: var(--accent); }
+.btn-secondary:active { background: var(--surface-strong); transform: translateY(1px); }
+
+.status-strip {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem var(--space-3);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  max-width: 100%;
+}
+.status-strip .k { color: var(--text-muted); }
+.status-strip .v { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; overflow-wrap: anywhere; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  background: var(--success-soft);
+  border: 1px solid rgba(94, 226, 160, 0.3);
+  color: var(--success);
+}
+.dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--success); flex: none; }
+
+/* Decorative hero panel */
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--surface), var(--bg-elevated));
+  padding: var(--space-4);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+}
+.panel-bar { display: flex; gap: 0.4rem; margin-bottom: var(--space-3); }
+.panel-bar span { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--line-strong); }
+.panel-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  margin-top: 0.5rem;
+}
+.panel-row i {
+  width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent); flex: none;
+}
+.panel-row b { display: block; height: 0.5rem; border-radius: 4px; background: var(--surface-strong); flex: 1; }
+.panel-row b:nth-of-type(2) { max-width: 40%; }
+@media (prefers-reduced-motion: no-preference) {
+  .panel-row i { animation: pulse 3.2s ease-in-out infinite; }
+  .panel-row:nth-child(3) i { animation-delay: 0.4s; }
+  .panel-row:nth-child(4) i { animation-delay: 0.8s; }
+  .panel-row:nth-child(5) i { animation-delay: 1.2s; }
+  .hero-copy { animation: rise 0.5s ease-out both; }
+}
+@keyframes pulse { 50% { opacity: 0.35; } }
+@keyframes rise { from { opacity: 0.001; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Role cards */
+.cards { display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.card:hover { background: var(--surface-hover); border-color: var(--line-strong); }
+.stage {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--accent-bright);
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+.card h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
+.card p { color: var(--text-muted); }
+.handoff {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+.card .role-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+.role-status .dot { background: var(--accent-bright); }
+
+/* Flow */
+.flow { display: grid; gap: 0; grid-template-columns: 1fr; counter-reset: none; }
+.flow-item { display: contents; }
+.flow-node {
+  padding: var(--space-3) 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.flow-step {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+.flow-name { font-size: 1.15rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.flow-verb { color: var(--text-muted); }
+.connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 0.25rem;
+  color: var(--text-muted);
+}
+.connector .rule { width: 2px; height: 1rem; background: linear-gradient(var(--line-strong), var(--accent)); }
+.connector .arrow { color: var(--accent); line-height: 1; }
+.connector .arrow::before { content: "↓"; }
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.connector .label {
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  border-radius: 999px;
+  padding: 0.1rem 0.75rem;
+  color: var(--text);
+  font-weight: 600;
+}
+.return-path {
+  margin-top: var(--space-4);
+  padding: var(--space-3) 1.25rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+.return-path .glyph { color: var(--accent-bright); flex: none; }
+
+/* Proof */
+.proof-grid { display: grid; gap: var(--space-4); grid-template-columns: 1fr; align-items: stretch; }
+.proof-card, .status-panel {
+  padding: var(--space-4) 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  min-width: 0;
+}
+.proof-card {
+  background:
+    radial-gradient(30rem 14rem at 0% 0%, var(--accent-soft), transparent 70%),
+    var(--surface);
+}
+.token-label { color: var(--text-muted); font-weight: 600; }
+.token {
+  display: block;
+  margin-top: var(--space-1);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(1.4rem, 5.5vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--accent-bright);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.proof-card p.lead { margin-top: var(--space-3); }
+.copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+.copy-row[hidden] { display: none; }
+.copy-msg { color: var(--success); min-height: 1.6em; }
+.status-list { display: grid; gap: 0; }
+.status-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.status-list > div:first-child { padding-top: 0; }
+.status-list > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.status-list dt { color: var(--text-muted); }
+.status-list dd { font-weight: 650; display: inline-flex; align-items: center; gap: 0.5rem; }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); margin-top: var(--space-5); }
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem var(--space-4);
+  padding-block: var(--space-4);
+  color: var(--text-muted);
+}
+.footer-row strong { color: var(--text); }
+.footer-row .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text-subtle); overflow-wrap: anywhere; }
+
+/* Tablet */
+@media (min-width: 600px) {
+  .shell { padding-inline: var(--space-4); }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .flow { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .flow-item { display: block; }
+  /* 2x2 layout: keep the handoff label visible under its node; decorative rule/arrow hidden */
+  .flow-item .connector { flex-direction: row; justify-content: flex-start; padding: var(--space-1) 0 0; }
+  .flow-item .connector .rule,
+  .flow-item .connector .arrow { display: none; }
+}
+
+/* Desktop */
+@media (min-width: 900px) {
+  .shell { padding-inline: var(--space-5); }
+  .hero { padding-block: var(--space-7) var(--space-6); }
+  .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: var(--space-6); }
+  #roles, #flow, #proof { padding-block: var(--space-7); }
+  .cards { grid-template-columns: repeat(4, 1fr); }
+  .card { padding: 1.5rem; }
+  .proof-grid { grid-template-columns: 1.1fr 0.9fr; gap: var(--space-4); }
+  .proof-card, .status-panel { padding: var(--space-5); }
+}
+
+/* Wide desktop: seven-track horizontal flow only when there is genuinely enough width */
+@media (min-width: 1100px) {
+  .flow { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 0; }
+  .flow-item { display: contents; }
+  .flow-node { padding: var(--space-3); }
+  .flow-item .connector { display: flex; flex-direction: row; flex-wrap: wrap; align-content: center; justify-content: center; align-items: center; gap: 0.25rem; padding: 0 0.5rem; }
+  .flow-item .connector .rule,
+  .flow-item .connector .arrow { display: block; }
+  .connector .rule { width: 1rem; height: 2px; background: linear-gradient(90deg, var(--line-strong), var(--accent)); }
+  .connector .label { order: -1; flex-basis: 100%; text-align: center; margin-bottom: 0.25rem; }
+  .connector .arrow::before { content: "→"; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header>
+  <div class="shell header-row">
+    <a class="brand" href="#top" aria-label="Jett Agent Link — back to top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Jett Agent Link</span>
+      <span class="brand-label">Cross-agent workspace</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a class="nav-link" href="#roles">Roles</a></li>
+        <li><a class="nav-link" href="#flow">Flow</a></li>
+        <li><a class="nav-link" href="#proof">Proof</a></li>
+        <li><span class="badge">FOUR-AGENT-001</span></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">MULTI-AGENT COORDINATION</p>
+        <h1 id="hero-title">Jett Agent Link</h1>
+        <p class="proposition">Connect specialized agents in one continuous workflow—without human copy/paste.</p>
+        <p class="hero-support">Architecture, implementation, frontend delivery, and review stay linked through explicit handoffs, shared context, and visible status.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#flow">Explore the workflow</a>
+          <a class="btn btn-secondary" href="#roles">Meet the roles</a>
+        </div>
+        <p class="status-strip">
+          <span class="k">Active link</span>
+          <span class="v">FOUR-AGENT-001</span>
+          <span class="pill"><span class="dot" aria-hidden="true"></span>Ready for handoff</span>
+        </p>
+      </div>
+      <div class="panel" aria-hidden="true">
+        <div class="panel-bar"><span></span><span></span><span></span></div>
+        <div class="panel-row"><i></i><b></b><b></b></div>
+        <div class="panel-row"><i></i><b></b><b></b></div>
+        <div class="panel-row"><i></i><b></b><b></b></div>
+        <div class="panel-row"><i></i><b></b><b></b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles" aria-labelledby="roles-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">SPECIALIZED OWNERSHIP</p>
+        <h2 id="roles-title">Four specialized roles. One continuous workflow.</h2>
+        <p class="lead">Every role owns a distinct stage and hands off evidence—not assumptions—to the next collaborator.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <p class="stage">01 · DEFINE</p>
+          <h3>ChatGPT Architect</h3>
+          <p>Shapes the product direction, information architecture, constraints, and acceptance criteria.</p>
+          <p class="handoff">Hands off: implementation brief</p>
+          <p class="role-status"><span class="dot" aria-hidden="true"></span>Role defined</p>
+        </article>
+        <article class="card">
+          <p class="stage">02 · BUILD</p>
+          <h3>Codex Developer</h3>
+          <p>Converts the approved contract into robust structure, behavior, and implementation-ready logic.</p>
+          <p class="handoff">Hands off: working implementation</p>
+          <p class="role-status"><span class="dot" aria-hidden="true"></span>Role defined</p>
+        </article>
+        <article class="card">
+          <p class="stage">03 · PRESENT</p>
+          <h3>Claude Code Frontend</h3>
+          <p>Crafts the responsive interface, visual system, and polished browser experience.</p>
+          <p class="handoff">Hands off: finished frontend</p>
+          <p class="role-status"><span class="dot" aria-hidden="true"></span>Role defined</p>
+        </article>
+        <article class="card">
+          <p class="stage">04 · VERIFY</p>
+          <h3>Claude Reviewer</h3>
+          <p>Reviews the delivered result against requirements, accessibility, quality, and edge cases.</p>
+          <p class="handoff">Hands off: verification report</p>
+          <p class="role-status"><span class="dot" aria-hidden="true"></span>Role defined</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" aria-labelledby="flow-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">EXPLICIT HANDOFFS</p>
+        <h2 id="flow-title">Communication flow</h2>
+        <p class="lead">Each transition carries scope, artifacts, and acceptance criteria forward while preserving clear ownership.</p>
+      </div>
+      <ol class="flow">
+        <li class="flow-item">
+          <div class="flow-node">
+            <span class="flow-step">Step 1</span>
+            <span class="flow-name">ChatGPT Architect</span>
+            <span class="flow-verb">Define</span>
+          </div>
+          <div class="connector"><span class="rule" aria-hidden="true"></span><span class="label"><span class="sr-only">Handoff: </span>Contract</span><span class="arrow" aria-hidden="true"></span></div>
+        </li>
+        <li class="flow-item">
+          <div class="flow-node">
+            <span class="flow-step">Step 2</span>
+            <span class="flow-name">Codex Developer</span>
+            <span class="flow-verb">Build</span>
+          </div>
+          <div class="connector"><span class="rule" aria-hidden="true"></span><span class="label"><span class="sr-only">Handoff: </span>Implementation</span><span class="arrow" aria-hidden="true"></span></div>
+        </li>
+        <li class="flow-item">
+          <div class="flow-node">
+            <span class="flow-step">Step 3</span>
+            <span class="flow-name">Claude Code Frontend</span>
+            <span class="flow-verb">Present</span>
+          </div>
+          <div class="connector"><span class="rule" aria-hidden="true"></span><span class="label"><span class="sr-only">Handoff: </span>Evidence</span><span class="arrow" aria-hidden="true"></span></div>
+        </li>
+        <li class="flow-item">
+          <div class="flow-node">
+            <span class="flow-step">Step 4</span>
+            <span class="flow-name">Claude Reviewer</span>
+            <span class="flow-verb">Verify</span>
+          </div>
+        </li>
+      </ol>
+      <p class="return-path"><span class="glyph" aria-hidden="true">↺</span><span>Review findings return to the owning role</span></p>
+    </div>
+  </section>
+
+  <section id="proof" aria-labelledby="proof-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">RUN PROOF</p>
+        <h2 id="proof-title">Proof of coordination</h2>
+      </div>
+      <div class="proof-grid">
+        <div class="proof-card">
+          <p class="token-label">Coordination token</p>
+          <code class="token" id="token">FOUR-AGENT-001</code>
+          <p class="lead">A shared identifier keeps the handoff chain traceable from definition through review.</p>
+          <div class="copy-row" id="copy-row" hidden>
+            <button class="btn btn-secondary" type="button" id="copy-btn">Copy coordination token</button>
+            <span class="copy-msg" id="copy-msg" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="status-panel">
+          <dl class="status-list" aria-label="Coordination status">
+            <div><dt>Link state</dt><dd><span class="dot" aria-hidden="true"></span>Connected</dd></div>
+            <div><dt>Roles registered</dt><dd>4 of 4</dd></div>
+            <div><dt>Current phase</dt><dd>Handoff ready</dd></div>
+            <div><dt>Human copy/paste</dt><dd>Not required</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="shell footer-row">
+    <span><strong>Jett Agent Link</strong> · Clear ownership. Continuous context.</span>
+    <span class="mono">FOUR-AGENT-001</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var row = document.getElementById('copy-row');
+  var btn = document.getElementById('copy-btn');
+  var msg = document.getElementById('copy-msg');
+  var token = document.getElementById('token');
+  if (!row || !btn || !navigator.clipboard || !navigator.clipboard.writeText) return;
+  row.hidden = false;
+  btn.addEventListener('click', function () {
+    navigator.clipboard.writeText(token.textContent.trim()).then(function () {
+      msg.textContent = 'Copied FOUR-AGENT-001';
+    }, function () {
+      msg.textContent = 'Copy unavailable — select the token text instead';
+    });
+  });
+})();
+</script>
+</body>
+</html>
