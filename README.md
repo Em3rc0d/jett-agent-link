@@ -118,6 +118,29 @@ Verified R1 result:
 
 See `docs/R1-CLEANROOM.md`, `CHATGPT_CLEANROOM_BOOTSTRAP.md`, and `experiments/r1-cleanroom-001/`.
 
+## R2 — Multi-Agent Runtime
+
+R2 is now in **DESIGN PASS / implementation not started**.
+
+The target is to move orchestration out of ChatGPT prompt interpretation and into Jett Agent Link itself:
+
+```text
+jett run four-agent-001
+```
+
+The runtime will own the state machine, provider sessions, turn authority, artifact policies, gates, evidence and recovery.
+
+Important boundary: a local CLI cannot independently wake an existing normal ChatGPT UI conversation. R2 therefore supports an `external-host` adapter for the current ChatGPT Architect workflow and distinguishes hosted runs from fully autonomous runs.
+
+Architecture:
+- `docs/R2-ARCHITECTURE.md`
+- `docs/R2-PROTOCOL.md`
+- `docs/R2-SCENARIO-SPEC.md`
+- `docs/R2-RECOVERY.md`
+- `docs/R2-DESIGN-GATE.md`
+
+Next implementation gate: **I0 — Core deterministic engine**, using fake adapters before any real Claude/Codex integration.
+
 ## Non-claim
 
 This project does not claim to be the first multi-agent communication system. It documents a practical reproducible pattern for connecting existing authenticated assistant sessions through local tooling.

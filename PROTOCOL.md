@@ -33,3 +33,15 @@ v0.1 uses Claude Code session persistence:
 4. Jett Agent Link stores a local append-only JSONL transcript.
 
 Desktop Commander is the bridge used by ChatGPT to invoke the local wrapper.
+
+
+## R2 note
+
+Protocol v0.1 remains the historical protocol for the original bridge and REPRO evidence.
+
+R2 does not mutate or reinterpret those records. The runtime redesign is specified separately in:
+
+- `docs/R2-PROTOCOL.md`
+- `docs/R2-ARCHITECTURE.md`
+
+In R2, `next_speaker` is no longer authoritative. Turn ownership is derived from the compiled runtime state machine.
