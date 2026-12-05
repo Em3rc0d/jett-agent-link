@@ -1,95 +1,138 @@
-# R2 I0 — Core Deterministic Engine Evidence
+﻿# R2 I0 â€” Core Deterministic Engine Evidence
 
-Status: CLOSED / PASS
+Status: **CLOSED / PASS**
 Date: 2026-12-04
-Provider calls: ZERO
+Provider calls from the I0 runtime: **ZERO**
 
-## Scope implemented
+## Canonical evidence
 
-I0 implements the provider-independent deterministic core only:
+The final accepted I0 implementation is documented by:
 
-- scenario compiler for protocol 0.2;
-- typed scenario reference and ownership validation;
-- append-only JSONL event journal;
-- contiguous event sequence validation;
-- SHA-256 event hash chain;
-- deterministic event replay into derived run state;
-- atomic derived state cache;
-- single-writer run lock;
-- workspace snapshot and artifact diff audit;
-- artifact manifest with hashes and revisions;
-- deterministic fake adapter with start/resume semantics;
-- minimal sequential runtime for agent_turn / decision / accept;
-- fail-closed unauthorized artifact mutation handling.
+- I0_FINAL_ACCEPTANCE.md
+- I0_IMPLEMENTATION_REPORT.md
+- I0_REVIEW_REPORT.md
 
-No Claude, Codex, Desktop Commander, network, API or real provider adapter is invoked by I0.
+This file is the public summary. The acceptance file is authoritative if any historical I0 note conflicts with it.
 
-## Test command
+## What I0 proves
 
-```text
-npm run test:r2:i0
-```
+The final I0 core provides:
 
-## Result
+- canonical JSON scenario compilation for the accepted I0 subset;
+- deterministic state replay;
+- append-only JSONL journal;
+- SHA-256 event hash chaining;
+- typed journal-integrity failures;
+- derived state snapshots;
+- single-writer run locking;
+- bounded sibling guard acquisition;
+- artifact ownership, hashes and revision basics;
+- deterministic fake adapter with no provider/network calls;
+- commit-boundary idempotency;
+- absorbing terminal states;
+- illegal-event and illegal-transition rejection;
+- bounded BLOCKED review cycles;
+- fail-closed adapter capability validation;
+- deeply frozen compiled scenario objects;
+- portable path validation and normalization.
 
-```text
-tests 6
-pass 6
+## Final verification
+
+Command:
+
+~~~text
+npm run check:r2:i0
+~~~
+
+Result:
+
+~~~text
+Syntax checked 19 R2 I0 modules.
+tests 27
+pass 27
 fail 0
-```
+~~~
 
-Verified cases:
+The final suite includes deterministic, integrity and contention cases rather than only a happy-path runtime check.
 
-1. scenario compiler accepts valid references and rejects invalid artifact ownership;
-2. autonomous scenarios reject external-host roles;
-3. run lock rejects a second concurrent writer and releases cleanly;
-4. fake end-to-end run reaches COMPLETED / PASS;
-5. journal replay twice produces identical derived state and matches state.json;
-6. corrupting state.json does not affect replay because journal.jsonl is authoritative;
-7. unauthorized workspace mutation fails closed with ARTIFACT_POLICY_ERROR and no TURN_COMMITTED;
-8. tampering with journal content breaks the hash chain and is rejected.
+## Reviewer history matters
 
-## Deterministic replay proof
+I0 was not accepted on author tests alone.
 
-The test executes a complete fake scenario, reads the authoritative journal, derives state multiple times, and asserts:
+The implementation went through repeated independent Claude Reviewer blocks.
 
-```text
-replayA == replayB == cachedState == runtimeResult.state
-```
+Examples of issues found during review included:
 
-Then it intentionally corrupts `state.json` and proves replay from `journal.jsonl` still reconstructs the accepted state.
+- idempotency scope;
+- fail-open reducer behavior;
+- incomplete journal integrity checks;
+- lock lifecycle races;
+- capability validation;
+- unbounded cycles;
+- shallow immutability;
+- cross-platform path behavior;
+- Windows EPERM / EBUSY / EACCES contention behavior.
+
+The final acceptance was issued only after the same independent Reviewer stress-tested the last lock implementation and returned:
+
+~~~text
+FINAL_I0_REVIEW_PASS
+~~~
+
+See I0_FINAL_ACCEPTANCE.md for the complete candidate-by-candidate history.
+
+## Locking evidence
+
+The final accepted locking model includes:
+
+- single authoritative writer per run;
+- sibling guard mutex;
+- ownership tokens;
+- bounded acquisition;
+- fail-closed unknown or unverifiable owners;
+- proven-dead stale takeover only;
+- bounded retry for transient Windows filesystem errors;
+- typed persistent filesystem failures.
+
+Final Reviewer stress evidence recorded in the acceptance report included:
+
+- 14 stress rounds with 9â€“12 contenders;
+- 12 stress rounds with 10â€“13 contenders;
+- 1149 acquisitions in the second batch;
+- zero overlapping owners;
+- zero release failures;
+- zero INVALID_LOCK cascades;
+- no canonical lock / guard / critical leftovers after normal completion.
 
 ## Isolation proof
 
-A static scan of `src/r2` found no:
+The I0 implementation intentionally does not contain real Claude, Codex, Desktop Commander or network provider integration.
 
-- claude.exe
-- codex.exe
-- child_process
-- spawnSync
-- execFile
-- Desktop Commander
+Claude and Codex were used as development and review agents outside the runtime itself.
 
-I0 therefore has zero real provider integration by construction.
+Real provider adapters remain a later milestone.
 
-## Explicitly not implemented in I0
+## Explicit I1+ debt
 
-Deferred to later gates:
+The following are intentionally not claimed as completed by I0:
 
-- timeout/cancellation classification;
-- infrastructure retry;
-- ambiguous crash reconciliation;
-- idempotent retry commit protection beyond key generation;
-- real provider adapters;
-- external-host adapter;
-- command_gate execution;
-- FOUR-AGENT-001 runtime migration;
-- CLI surface.
-
-These are not I0 regressions; they belong to I1+ according to `R2-DESIGN-GATE.md`.
+- orphan/torn guard recovery;
+- retired-directory cleanup recovery;
+- RECOVERING transition semantics;
+- infrastructure retry policy;
+- timeout/cancel reconciliation;
+- full-workspace undeclared-file mutation auditing;
+- per-step write enforcement beyond current artifact ownership;
+- coordinator ownership coupling around journal append;
+- real provider session adapters;
+- real Claude/Codex runtime integration;
+- command-gate execution;
+- formal external JSON Schema.
 
 ## Verdict
 
-I0 — Core deterministic engine = PASS.
+**I0_CORE_DETERMINISTIC_ENGINE_PASS**
 
-Next authorized milestone: I1 — Failure semantics.
+Next authorized milestone:
+
+**I1 â€” Failure semantics**

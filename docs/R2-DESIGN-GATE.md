@@ -1,8 +1,8 @@
-# R2 Design Gate
+﻿# R2 Design Gate
 
 Status: CLOSED / PASS
 Date: 2026-12-04
-Implementation: NOT STARTED
+Implementation: I0 CLOSED / PASS; I1 NOT STARTED
 
 ## Gate purpose
 
@@ -48,7 +48,7 @@ R2 is not PASS because the CLI exists.
 
 The milestone closes only when all implementation gates pass:
 
-### I0 — Core deterministic engine — PASS
+### I0 â€” Core deterministic engine â€” PASS
 
 - scenario compiler;
 - state machine;
@@ -60,7 +60,7 @@ The milestone closes only when all implementation gates pass:
 
 Proof: `docs/R2-I0-EVIDENCE.md`. Deterministic replay produces identical derived state. Closed 2026-12-04.
 
-### I1 — Failure semantics
+### I1 â€” Failure semantics
 
 - idempotency;
 - timeout handling;
@@ -71,7 +71,7 @@ Proof: `docs/R2-I0-EVIDENCE.md`. Deterministic replay produces identical derived
 
 Required proof: fault-injection tests.
 
-### I2 — Provider adapters
+### I2 â€” Provider adapters
 
 - codex-cli adapter;
 - claude-code adapter;
@@ -82,7 +82,7 @@ Required proof: fault-injection tests.
 
 Required proof: adapter contract suite.
 
-### I3 — Scenario runtime
+### I3 â€” Scenario runtime
 
 - four-agent-001 encoded as canonical scenario JSON;
 - command validator gate;
@@ -91,7 +91,7 @@ Required proof: adapter contract suite.
 
 Required proof: fake-adapter FOUR-AGENT scenario end-to-end.
 
-### I4 — Real FOUR-AGENT migration
+### I4 â€” Real FOUR-AGENT migration
 
 Run the existing HTML proof through the runtime.
 
@@ -105,7 +105,7 @@ must produce equivalent role separation and gate behavior without ChatGPT manual
 
 Hosted mode may pause only at declared external-host states.
 
-### I5 — Runtime clean-room
+### I5 â€” Runtime clean-room
 
 Fresh clone and authenticated providers.
 
@@ -118,7 +118,7 @@ Required proof:
 - final evidence export;
 - clean resume after an intentionally interrupted run.
 
-### I6 — Independent reproduction
+### I6 â€” Independent reproduction
 
 A second environment reproduces the documented runtime path.
 
@@ -163,6 +163,6 @@ All material R2 architecture nodes are closed.
 
 R2 DESIGN = PASS.
 
-Next authorized milestone: I0 — Core deterministic engine.
+Next authorized milestone: I0 â€” Core deterministic engine.
 
-No provider integration should be implemented before I0 and I1 invariants are proven.
+No provider integration should be implemented before I1 invariants are proven.

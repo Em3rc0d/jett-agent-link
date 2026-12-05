@@ -1,148 +1,355 @@
+<div align="center">
+
 # Jett Agent Link
 
-Minimal reproducible proof-of-concept for direct multi-turn communication between a ChatGPT session, Codex, and Claude Code through a user's local computer.
+### Governed multi-agent software delivery from one AI workspace
 
-## Start here
+**ChatGPT Architect · Codex Implementer · Claude Code Frontend · Claude Reviewer**
 
-If you want to reproduce the four-agent proof, begin with [`START_HERE.md`](START_HERE.md).
+MCP orchestration · local tool access · deterministic gates · independent review · human governance
 
-The shortest path is: connect Desktop Commander to ChatGPT, make sure Claude Code and Codex CLI are installed/authenticated, then give ChatGPT the one bootstrap prompt in `START_HERE.md`. ChatGPT performs the agent-to-agent handoffs; you do not manually copy/paste between agents.
+</div>
 
-## What it demonstrates
+---
 
-ChatGPT can use Desktop Commander to invoke a locally authenticated Claude Code session, read Claude's response, reason over it, send a follow-up, resume the same Claude session, and maintain an append-only local transcript without human copy/paste between agents.
+## What is Jett Agent Link?
 
-## Requirements
+Jett Agent Link is an experimental multi-agent engineering system that lets one controlling AI workspace coordinate specialized development agents through an authorized local computer.
+
+Instead of opening several assistants and manually copying messages between them, the system gives each agent a defined role, controlled access to tools, explicit artifacts to produce, and gates that decide whether work may continue.
+
+The goal is not “more agents for the sake of more agents”.
+
+The goal is **better software delivery through separation of responsibilities, traceable handoffs, deterministic checks and independent review**.
+
+---
+
+## The idea in one picture
+
+~~~mermaid
+flowchart LR
+    U[Human] --> A[ChatGPT Architect]
+    A -->|MCP / Desktop Commander| PC[Authorized local workspace]
+    PC --> C[Codex Technical Implementer]
+    PC --> F[Claude Code Frontend]
+    PC --> R[Claude Independent Reviewer]
+    C --> G[Deterministic gates]
+    F --> G
+    G --> R
+    R -->|PASS| A
+    R -->|BLOCKED| A
+    A -->|authorized remediation| F
+    A -->|final acceptance| O[Accepted artifact]
+~~~
+
+### Tested four-role workflow
+
+| Role | Responsibility | Authority |
+|---|---|---|
+| **ChatGPT Architect** | Requirements, architecture, contracts, orchestration and final acceptance | Decides what is allowed to proceed |
+| **Codex Implementer** | Technical implementation, validators and engineering artifacts | Produces implementation evidence |
+| **Claude Code Frontend** | Frontend implementation and authorized revisions | Owns the UI implementation |
+| **Claude Reviewer** | Independent adversarial review | Can block delivery even when tests pass |
+
+The Frontend and Reviewer use separate Claude sessions so the author does not review its own work.
+
+---
+
+## Why would a team use this?
+
+A single AI agent is useful for many tasks. It becomes less reliable when the same context is expected to understand requirements, design the solution, implement it, validate it, review its own mistakes and decide that the work is complete.
+
+Jett Agent Link explores a different model:
+
+> **Treat AI agents as governed participants in a software delivery process, not as one unrestricted assistant.**
+
+Potential benefits:
+
+### Separation of responsibilities
+Implementation and review can be assigned to different agents with different instructions and permissions.
+
+### Independent quality gates
+A deterministic validator may pass while an independent reviewer still finds a real defect. The workflow can remain BLOCKED until both forms of evidence agree.
+
+### Less manual coordination
+The human does not need to relay every message between tools. The controlling agent can invoke local CLIs, read their outputs and continue the workflow through MCP.
+
+### Traceability
+Important decisions, artifacts, hashes, review cycles and acceptance states can be persisted instead of disappearing inside chat history.
+
+### Tool and permission boundaries
+Different roles can receive different filesystem, command and network capabilities instead of giving every agent unrestricted access.
+
+### Human governance
+The system is not presented as a replacement for engineering judgment. The human defines objectives and constraints; the workflow makes delegated execution more structured.
+
+---
+
+## A real experiment: FOUR-AGENT-001
+
+The first complete scenario asked the four roles to produce and audit a standalone web experience.
+
+The interesting part was not the webpage itself.
+
+The interesting part was the delivery loop:
+
+~~~text
+Architect
+   ↓
+Codex implementation / validator
+   ↓
+Claude Code frontend
+   ↓
+Deterministic validation
+   ↓
+Independent Claude review
+   ↓
+BLOCKED
+   ↓
+Architect-authorized remediation
+   ↓
+Revalidation + re-review
+   ↓
+FINAL PASS
+~~~
+
+At different stages, deterministic checks were green while the Reviewer still rejected the result for defects the structural tests did not cover.
+
+That is the behavior this project is designed to make possible:
+
+> **A green test suite is evidence, not automatic permission to ship.**
+
+Evidence:
+
+- experiments/four-agent-001/
+- START_HERE.md
+- docs/R1-CLEANROOM.md
+
+---
+
+## How MCP fits into the architecture
+
+There is no hidden direct network connection between ChatGPT and Claude.
+
+The tested path is:
+
+~~~text
+ChatGPT web session
+      │
+      │ MCP
+      ▼
+Desktop Commander
+      │
+      ├── local workspace
+      ├── Codex CLI
+      └── Claude Code CLI
+~~~
+
+Desktop Commander acts as an authorized bridge to the local computer.
+
+ChatGPT can use that bridge to inspect files, invoke authenticated local development agents, read their outputs, resume the correct session, run checks and decide the next legal action.
+
+MCP is the integration layer. The engineering value comes from the **workflow, contracts, permissions, state and evidence built around those integrations**.
+
+---
+
+## Client-oriented use cases
+
+| Use case | Possible role split |
+|---|---|
+| Web product delivery | Architect → implementation → frontend → independent QA |
+| Legacy modernization | Analysis → migration implementer → test gate → reviewer |
+| Refactoring | Architect → Codex refactor → static/test gates → reviewer |
+| Documentation-heavy systems | Requirements → implementation → documentation reviewer |
+| Secure automation | Planner → restricted executor → policy gate → auditor |
+| Design-system implementation | Architect → frontend implementer → visual/accessibility reviewer |
+| DevOps change | Planner → infrastructure implementer → deterministic checks → reviewer |
+
+For a trivial one-file edit, this architecture would usually be unnecessary overhead.
+
+---
+
+## What this project does not claim
+
+Jett Agent Link does not claim that:
+
+- four agents are always better than one;
+- the workflow is fully autonomous in its current hosted mode;
+- AI review eliminates the need for human judgment;
+- passing a validator proves correctness;
+- the project is a production-ready enterprise orchestration platform today;
+- it is the first multi-agent system.
+
+The project demonstrates a reproducible engineering pattern and is evolving toward a deterministic local runtime.
+
+---
+
+## Current status
+
+### R1 — Reproducible four-agent workflow
+
+**PASS**
+
+Verified:
+
+- fresh workspace;
+- isolated Codex session;
+- isolated Claude Frontend session;
+- separate Claude Reviewer session;
+- deterministic validation;
+- BLOCKED → remediation → PASS loop;
+- public unauthenticated repository clone;
+- clean-room reproduction.
+
+Still valuable as future external evidence:
+
+- second physical machine reproduction;
+- independent third-party reproduction.
+
+### R2 — Deterministic multi-agent runtime
+
+R2 moves orchestration from prompt interpretation into an explicit local runtime.
+
+#### I0 — Core deterministic engine
+
+**PASS · CLOSED · 2026-12-04**
+
+I0 includes:
+
+- canonical scenario compilation;
+- deterministic state replay;
+- append-only SHA-256-chained journal;
+- single-writer run locking;
+- artifact ownership and revision basics;
+- idempotency boundaries;
+- bounded review cycles;
+- fail-closed validation;
+- deterministic fake adapter;
+- **27/27 final tests PASS**;
+- independent adversarial Claude review PASS.
+
+Accepted milestone:
+
+- I0_FINAL_ACCEPTANCE.md
+- I0_IMPLEMENTATION_REPORT.md
+
+Next authorized milestone: **I1 — Failure semantics**.
+
+Real Claude/Codex provider adapters remain an **I2** concern.
+
+---
+
+## Reproduce the four-agent proof
+
+Requirements:
 
 - Node.js 20+
-- Claude Code installed and authenticated
+- Git
 - Codex CLI installed and authenticated
-- Desktop Commander available to ChatGPT, or an equivalent authorized local-computer bridge
+- Claude Code installed and authenticated
+- Desktop Commander connected to ChatGPT, or an equivalent authorized local-computer bridge
 
-## Quick check
+Quick check:
 
-```powershell
+~~~powershell
 node jal.mjs doctor
-```
+~~~
 
-## Conversation
+For the shortest clean-room reproduction path, start with:
 
-Start:
+**START_HERE.md**
 
-```powershell
-node jal.mjs start --conversation demo-001 --message-file examples/turn1.txt --delay-ms 3000
-```
+The workflow is designed so the user does not manually copy and paste messages between agents.
 
-Continue:
+---
 
-```powershell
-node jal.mjs send --conversation demo-001 --message-file examples/turn2.txt --delay-ms 3000
-```
+## Technical architecture
 
-Inspect:
+The long-term runtime separates roles from providers.
 
-```powershell
-node jal.mjs show --conversation demo-001
-node jal.mjs status --conversation demo-001
-```
+~~~text
+CLI / External Host
+        │
+        ▼
+Run Coordinator
+        │
+        ├── Scenario Compiler
+        ├── State Machine
+        ├── Turn Manager
+        ├── Gate Engine
+        ├── Artifact Auditor
+        ├── Session Registry
+        └── Evidence Journal
+                │
+                ├── Codex CLI adapter
+                ├── Claude Code adapter
+                ├── external-host adapter
+                └── future providers
+~~~
 
-Close:
+Detailed design:
 
-```powershell
-node jal.mjs close --conversation demo-001
-```
+- docs/R2-ARCHITECTURE.md
+- docs/R2-PROTOCOL.md
+- docs/R2-SCENARIO-SPEC.md
+- docs/R2-RECOVERY.md
+- docs/R2-DESIGN-GATE.md
 
-## Current verified status
+---
 
-- Claude discovery: PASS
-- Authentication check: PASS
-- Fresh session creation: PASS
-- Session resume: PASS
-- Multi-turn context retention: PASS
-- Append-only JSONL transcript: PASS
-- message_id: PASS
-- seq ordering: PASS
-- in_reply_to causal chain: PASS
-- next_speaker metadata: PASS
-- explicit END_CONVERSATION / ACK / CLOSED flow: PASS
-- local closed state: PASS
-- post-close fail-closed behavior: PASS
+## For decision-makers
 
-See `EVIDENCE-REPRO-002.md` for the full regression result.
+If you are evaluating this idea for a team, the important question is not:
 
-## Four-agent proof
+> “How many AI agents can we run?”
 
-FOUR-AGENT-001 extends the bridge beyond a two-agent conversation:
+It is:
 
-```text
-ChatGPT Architect
-  -> Codex Developer
-  -> Claude Code Frontend
-  -> Claude Reviewer
-```
+> **“Which parts of our delivery process can be delegated while preserving control, evidence, permissions and an independent ability to reject bad work?”**
 
-The first full run produced a real standalone HTML artifact, a Codex validator, a separate Reviewer gate, a BLOCKED -> revision -> PASS loop, and final ChatGPT Architect acceptance.
+See docs/CLIENT-OVERVIEW.md for the non-implementation-focused explanation.
 
-Evidence: `experiments/four-agent-001/`.
+---
 
-## R1 clean-room reproducibility
+## Project principles
 
-R1 regenerates the proof from a fresh workspace and fresh agent sessions.
+- **Governed autonomy over unrestricted autonomy**
+- **Evidence over self-reported confidence**
+- **Independent review over self-approval**
+- **Least privilege over universal tool access**
+- **Explicit state over hidden conversational state**
+- **Fail closed over silent recovery**
+- **Human authority over autonomous escalation**
 
-Check prerequisites:
+---
 
-```powershell
-npm run r1:doctor
-```
+## Repository map
 
-Prepare a new run directory:
+~~~text
+jett-agent-link/
+├── jal.mjs
+├── START_HERE.md
+├── experiments/
+├── scenarios/
+├── src/r2/
+├── test/r2/
+├── docs/
+│   ├── CLIENT-OVERVIEW.md
+│   ├── CONTENT-KIT-ES.md
+│   ├── R1-CLEANROOM.md
+│   ├── R2-ARCHITECTURE.md
+│   ├── R2-PROTOCOL.md
+│   ├── R2-SCENARIO-SPEC.md
+│   └── R2-RECOVERY.md
+└── I0_FINAL_ACCEPTANCE.md
+~~~
 
-```powershell
-npm run r1:prepare -- --out C:\path\to\fresh-run
-```
+---
 
-The prepared directory starts with exactly `BRIEF.md` and `R1_RUN.md`.
+<div align="center">
 
-Verified R1 result:
+### Jett Agent Link
 
-- fresh workspace: PASS
-- isolated Codex session: PASS
-- isolated Claude Frontend session: PASS
-- separate isolated Claude Reviewer session: PASS
-- validator: 12/12 PASS
-- responsive reviewer audit: PASS
-- final clean-room verdict: PASS
-- public unauthenticated clone: PASS
-- second physical machine: PENDING
-- independent third-party reproduction: PENDING
+**AI agents are more useful when they are given roles, boundaries, evidence and accountability.**
 
-See `docs/R1-CLEANROOM.md`, `CHATGPT_CLEANROOM_BOOTSTRAP.md`, and `experiments/r1-cleanroom-001/`.
-
-## R2 — Multi-Agent Runtime
-
-R2 is now in **DESIGN PASS / implementation not started**.
-
-The target is to move orchestration out of ChatGPT prompt interpretation and into Jett Agent Link itself:
-
-```text
-jett run four-agent-001
-```
-
-The runtime will own the state machine, provider sessions, turn authority, artifact policies, gates, evidence and recovery.
-
-Important boundary: a local CLI cannot independently wake an existing normal ChatGPT UI conversation. R2 therefore supports an `external-host` adapter for the current ChatGPT Architect workflow and distinguishes hosted runs from fully autonomous runs.
-
-Architecture:
-- `docs/R2-ARCHITECTURE.md`
-- `docs/R2-PROTOCOL.md`
-- `docs/R2-SCENARIO-SPEC.md`
-- `docs/R2-RECOVERY.md`
-- `docs/R2-DESIGN-GATE.md`
-
-I0 — Core deterministic engine: **PASS**. Evidence: `docs/R2-I0-EVIDENCE.md`.
-
-Next implementation gate: **I1 — Failure semantics**. Real Claude/Codex provider integration remains forbidden until I1 invariants pass.
-
-## Non-claim
-
-This project does not claim to be the first multi-agent communication system. It documents a practical reproducible pattern for connecting existing authenticated assistant sessions through local tooling.
+</div>

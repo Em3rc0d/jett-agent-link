@@ -3,14 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Minimal reproducible bridge for multi-turn ChatGPT <-> Claude Code communication via a local machine.",
+  "description": "Governed multi-agent software delivery with MCP orchestration, deterministic gates and independent review.",
   "scripts": {
     "doctor": "node jal.mjs doctor",
     "help": "node jal.mjs",
     "r1:doctor": "node scripts/r1-doctor.mjs",
     "r1:prepare": "node scripts/r1-prepare.mjs",
-    "test": "node --test",
-    "test:r2:i0": "node --test test/r2/i0.test.mjs"
+    "test:r2:i0": "node scripts/r2-i0-test.mjs",
+    "check:r2:i0": "node scripts/r2-i0-check.mjs && node scripts/r2-i0-test.mjs"
   },
   "engines": {
     "node": ">=20"
